@@ -46,8 +46,9 @@ test("keeps copy concise and avoids a hearing diagnosis or waking guarantee", ()
 });
 
 test("focuses each step heading and exposes state and failures", () => {
+  const testBody = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
-  assert.equal([...html.matchAll(/<h2\b/g)].length, 2);
+  assert.equal([...testBody.matchAll(/<h2\b/g)].length, 2);
   assert.match(script, /\?\.querySelector\("h1, h2"\)/);
   assert.match(script, /heading\.focus\(\{ preventScroll: true \}\)/);
   assert.match(html, /aria-live="polite"/);

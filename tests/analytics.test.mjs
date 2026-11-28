@@ -37,6 +37,10 @@ const taggedPages = [
   ["../early-riser-alarm/index.html", "../assets/analytics.js"],
   ["../best-alarm-apps-for-couples/index.html", "../assets/analytics.js"],
   ["../alarm-tone-only-one-person-hears/index.html", "../assets/analytics.js"],
+  ["../guides/index.html", "../assets/analytics.js"],
+  ["../about/index.html", "../assets/analytics.js"],
+  ["../android-alarm-without-waking-partner/index.html", "../assets/analytics.js"],
+  ["../can-phone-speaker-play-tone-only-one-person-hears/index.html", "../assets/analytics.js"],
 ];
 
 const untaggedPages = [

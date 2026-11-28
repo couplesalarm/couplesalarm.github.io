@@ -13,3 +13,13 @@
 .guide-screenshot { width: min(100%, 24rem); margin: 1.5rem auto; }
 .guide-screenshot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 1rem; }
 .guide-screenshot figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+
+/* Guides hub grid */
+.hub-group { display: grid; gap: 1rem; }
+.hub-group h2 { margin: 0; font-size: 1.5rem; }
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+.hub-grid a { display: grid; gap: 0.4rem; height: 100%; padding: 1.25rem; border: 1px solid var(--border); border-radius: 1rem; background: rgb(12 22 40 / 94%); text-decoration: none; align-content: start; }
+.hub-grid a:hover { border-color: var(--aqua); background: rgb(18 31 54 / 96%); }
+.hub-grid strong { color: var(--text); font-size: 1.04rem; line-height: 1.3; }
+.hub-grid span { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.guide-byline a { color: var(--aqua); }

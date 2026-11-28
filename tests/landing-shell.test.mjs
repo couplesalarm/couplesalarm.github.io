@@ -23,19 +23,19 @@ test("retains the story and animates the app showcase in the dawn landing", () =
 });
 
 test("keeps descriptive product copy with direct app download actions", () => {
-  assert.match(html, /<title>Couples Alarm — iPhone Alarms for Different Wake-Up Times<\/title>/);
+  assert.match(html, /<title>Couples Alarm — Alarm App for Different Wake-Up Times<\/title>/);
   assert.match(html, /People hear high pitches differently, so a quick test together can find an alarm tone only one of you hears\./);
-  assert.match(html, /<meta name="description" content="An iPhone and Android alarm for couples with different wake-up times\./);
+  assert.match(html, /<meta name="description" content="An iPhone and Android alarm app for couples with different wake-up times\./);
   assert.doesNotMatch(html, /class="eyebrow"/);
   assert.match(html, /Your alarm doesn’t<br><span>have to be theirs\.<\/span>/);
   assert.match(html, /<p class="hero-lede">For couples with different wake-up times\./);
   assert.doesNotMatch(html, /Wake up\.|Let them sleep|designed to wake one partner/);
   assert.doesNotMatch(html, /Get Couples Alarm|class="test-link"|class="cta-note"/);
   assert.doesNotMatch(html, /class="download-details"/);
-  const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
+  const footer = html.match(/<footer class="page-bottom">[\s\S]*?<\/footer>/)[0];
   assert.match(footer, /class="social-nav"/);
   assert.doesNotMatch(footer, /Partner with us|How it works|pricing|Google Play|Free setup/);
-  assert.match(html, /Partner with us<\/a>\s*<a href="how-it-works\/">How it works<\/a>/);
+  assert.match(html, /<a href="how-it-works\/">How it works<\/a>\s*<a href="guides\/">Guides<\/a>/);
   assert.match(html, /<a class="app-store-link" href="https:\/\/apps\.apple\.com\/us\/app\/couples-alarm\/id6792771975">[\s\S]*alt="Download on the App Store"/);
   assert.doesNotMatch(html, /morning-steps|aria-label="How Couples Alarm works"/);
 });

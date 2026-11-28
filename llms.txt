@@ -1,0 +1,30 @@
+# Couples Alarm
+
+> iPhone (iOS 26+) and Android alarm app for couples who share a bed with different wake-up times. Both partners take a two-minute listening test on one phone’s built-in speaker to find a high-pitched alarm tone the early riser hears and the sleeping partner does not. Download, setup, and the bedside fit check are free, followed by one calendar month of full access and a $9.99 one-time U.S. purchase—no subscription. No account; all profiles, listening answers, and alarms stay on your phone.
+
+## What Couples Alarm Is (and Isn’t)
+- **Is:** A phone-speaker tone-matching alarm for bed-sharing partners (iPhone & Android). Rings like a built-in alarm, even on silent.
+- **Is not:** A voice-message or remote wake-up app for long-distance couples, a headphone-routing or vibration-only app, or a medical hearing test.
+
+## Product Pages
+- [Home](https://couplesalarm.com/): Overview, sound test, and download links.
+- [How It Works](https://couplesalarm.com/how-it-works/): Five-step visual walkthrough of the two-person listening test and bedside fit check.
+- [Free Browser Tone Test](https://couplesalarm.com/compatibility/): Two-minute Web Audio sweep from 17.5 kHz to check for a pitch gap on your own speaker.
+- [Download & Pricing](https://couplesalarm.com/download/): App Store (iOS 26+) and Google Play links, free-month trial, and $9.99 one-time purchase details.
+- [About](https://couplesalarm.com/about/): Founder story (Brian Markowitz) and editorial/disclosure standards.
+- [Support](https://couplesalarm.com/support/): Troubleshooting for iPhone and Android alarm permissions, volume, and data removal.
+- [Privacy Policy](https://couplesalarm.com/privacy/): Local-only storage, zero advertising, and cookieless website analytics.
+
+## Guides
+- [All Shared-Morning Guides](https://couplesalarm.com/guides/)
+- [How to Wake Up Without Waking Your Partner (iPhone Guide)](https://couplesalarm.com/wake-up-without-waking-partner/)
+- [Android Alarm Without Waking Your Partner](https://couplesalarm.com/android-alarm-without-waking-partner/)
+- [Can an Alarm Wake You But Not Your Partner? (Tone Science)](https://couplesalarm.com/alarm-tone-only-one-person-hears/)
+- [Can a Phone Speaker Really Play a Tone Only One Person Hears?](https://couplesalarm.com/can-phone-speaker-play-tone-only-one-person-hears/)
+- [Best Alarm Apps for Couples (2026 Comparison)](https://couplesalarm.com/best-alarm-apps-for-couples/)
+- [Opposite Shifts: Stop Waking Each Other Up](https://couplesalarm.com/opposite-shifts-couples-alarm/)
+- [Early Riser Alarm: Up Before Your Spouse](https://couplesalarm.com/early-riser-alarm/)
+- [No Apple Watch? Phone-Only Ways to Wake Up](https://couplesalarm.com/alarm-without-smartwatch/)
+- [How to Set a Vibrate-Only Alarm on iPhone](https://couplesalarm.com/iphone-vibrate-only-alarm/)
+- [Vibration Alarm or Partner-Safe Tone?](https://couplesalarm.com/vibration-alarm-app-alternative/)
+- [Different Wake Times? A Shared-Morning Checklist](https://couplesalarm.com/different-wake-times/)
