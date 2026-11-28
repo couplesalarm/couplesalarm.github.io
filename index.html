@@ -3,51 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An iPhone and Android alarm for couples with different wake-up times. Test your fit together, then get one calendar month free after setup. One-time purchase, no subscription.">
+  <meta name="description" content="An iPhone and Android alarm app for couples with different wake-up times. Test tones together, get one month free, then $9.99 once. No subscription.">
   <meta name="apple-itunes-app" content="app-id=6792771975">
   <meta name="theme-color" content="#071018">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Couples Alarm — iPhone Alarms for Different Wake-Up Times">
-  <meta property="og:description" content="An iPhone and Android alarm for couples with different wake-up times. Test your fit together, then get one calendar month free after setup. One-time purchase, no subscription.">
+  <meta property="og:title" content="Couples Alarm — Alarm App for Different Wake-Up Times">
+  <meta property="og:description" content="An iPhone and Android alarm app for couples with different wake-up times. Test tones together, get one month free, then $9.99 once. No subscription.">
   <meta property="og:url" content="https://couplesalarm.com/">
   <meta property="og:image" content="https://couplesalarm.com/assets/couples-alarm-preview-poster.jpg?v=20260730-social-launch">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://couplesalarm.com/">
   <link rel="icon" href="assets/app-icon.png" type="image/png">
-  <title>Couples Alarm — iPhone Alarms for Different Wake-Up Times</title>
+  <title>Couples Alarm — Alarm App for Different Wake-Up Times</title>
   <link rel="stylesheet" href="assets/android-app.css?v=20261006-test-first-4">
-  <link rel="stylesheet" href="landing.css?v=20261125-desktop-phone">
-  <link rel="stylesheet" href="compatibility/compatibility.css?v=20261125-fresh-test">
-  <link rel="stylesheet" href="assets/homepage-sound-test.css?v=20261125-clearer-glass">
+  <link rel="stylesheet" href="landing.css?v=20261128-seo-1">
   <link rel="preload" as="image" href="assets/dawn-bedroom.webp">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Couples Alarm",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "iOS 26.0 or later, Android",
-      "description": "A personalized alarm utility for couples who hear tones differently.",
-      "url": "https://couplesalarm.com/",
-      "downloadUrl": "https://apps.apple.com/us/app/couples-alarm/id6792771975",
-      "image": "https://couplesalarm.com/assets/app-icon.png",
-      "offers": [
+      "@graph": [
         {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "description": "Free download, setup and real bedside fit check; completing setup starts one calendar month of full access."
+          "@type": "Organization",
+          "@id": "https://couplesalarm.com/#org",
+          "name": "Couples Alarm",
+          "url": "https://couplesalarm.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://couplesalarm.com/assets/app-icon.png"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Brian Markowitz",
+            "url": "https://couplesalarm.com/about/"
+          },
+          "sameAs": [
+            "https://apps.apple.com/us/app/couples-alarm/id6792771975",
+            "https://play.google.com/store/apps/details?id=com.couplesalarm.android",
+            "https://www.instagram.com/couplesalarm/",
+            "https://www.facebook.com/61592287126145",
+            "https://x.com/couplesalarm",
+            "https://www.threads.com/@couplesalarm",
+            "https://www.youtube.com/@couplesalarm",
+            "https://www.tiktok.com/@couplesalarm2"
+          ]
         },
         {
-          "@type": "Offer",
-          "price": "9.99",
-          "priceCurrency": "USD",
-          "description": "One-time purchase for continued full access after the first month. Not a subscription."
+          "@type": "WebSite",
+          "@id": "https://couplesalarm.com/#website",
+          "name": "Couples Alarm",
+          "url": "https://couplesalarm.com/",
+          "publisher": {
+            "@id": "https://couplesalarm.com/#org"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://couplesalarm.com/#app",
+          "name": "Couples Alarm",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "iOS 26.0 or later, Android",
+          "description": "An iPhone and Android alarm app for couples with different wake-up times. Both partners take a two-minute listening test on one phone to find a high-pitched tone the early riser hears and the sleeping partner does not.",
+          "url": "https://couplesalarm.com/",
+          "downloadUrl": "https://apps.apple.com/us/app/couples-alarm/id6792771975",
+          "installUrl": "https://play.google.com/store/apps/details?id=com.couplesalarm.android",
+          "image": "https://couplesalarm.com/assets/app-icon.png",
+          "publisher": {
+            "@id": "https://couplesalarm.com/#org"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "description": "Free download, setup and real bedside fit check; completing setup starts one calendar month of full access."
+            },
+            {
+              "@type": "Offer",
+              "price": "9.99",
+              "priceCurrency": "USD",
+              "description": "One-time purchase for continued full access after the first month. Not a subscription."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://couplesalarm.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does Couples Alarm wake one partner without waking the other?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "People hear high pitches differently. Both partners take turns on one phone during a two-minute listening test, and Couples Alarm suggests a tone only when the early riser hears a pitch the sleeping partner does not. You preview it and confirm it together at the bedside before relying on it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Couples Alarm work on both iPhone and Android?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Couples Alarm is available on iPhone (iOS 26 or later) via the App Store and on Android via Google Play."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will Couples Alarm ring if my phone is on silent?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Couples Alarm uses your phone’s native alarm system so scheduled alarms ring like a built-in alarm, even when your phone is on silent. Always run a real bedside test and keep a backup alarm until you confirm your setup."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do we need two phones, a smartwatch, or headphones?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Setup uses one phone’s built-in speaker—no smartwatch, vibration band, headphones, or account required. Your listening responses and alarms stay on your phone."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does Couples Alarm cost? Is it a subscription?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Download, setup, and the bedside fit check are free. Completing setup starts one calendar month of full access, followed by a $9.99 one-time U.S. purchase to keep full access. There is no subscription."
+              }
+            }
+          ]
         }
       ]
     }
   </script>
-  <script defer src="assets/campaign-links.js?v=20261015-guides-1"></script>
+  <script defer src="assets/campaign-links.js?v=20261128-seo-1"></script>
   <script defer src="assets/analytics.js?v=20261101-android-play-1"></script>
 </head>
 <body>
@@ -63,11 +150,12 @@
       </a>
 
       <nav aria-label="Primary navigation">
+        <a href="how-it-works/">How it works</a>
+        <a href="guides/">Guides</a>
+        <a href="download/#pricing">Details &amp; pricing</a>
         <a href="support/">Support</a>
         <a href="privacy/">Privacy</a>
         <a href="work-with-us/">Partner with us</a>
-        <a href="how-it-works/">How it works</a>
-        <a href="download/#pricing">Details &amp; pricing</a>
       </nav>
     </header>
 
@@ -87,7 +175,7 @@
                 <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="120" height="40">
               </a>
               <a class="google-play-link" href="https://play.google.com/store/apps/details?id=com.couplesalarm.android">
-                <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
+                <img src="assets/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
               </a>
             </div>
           </div>
@@ -111,19 +199,117 @@
         </div>
       </section>
 
+      <div class="home-details">
+        <section class="home-card home-definition" aria-labelledby="what-is-title">
+          <h2 id="what-is-title">The alarm app for couples with different wake-up times</h2>
+          <p class="home-lead">Couples Alarm is an iPhone (iOS 26+) and Android alarm app for partners who share a bed on different schedules. Both partners take a two-minute listening test on one phone to find a high-pitched alarm tone the early riser hears and the sleeping partner does not. Setup and the bedside fit check are free, followed by one month of full access and a $9.99 one-time purchase—no subscription.</p>
+          <div class="home-clarity-grid">
+            <div class="clarity-col">
+              <h3>What Couples Alarm is</h3>
+              <ul>
+                <li>A phone-speaker alarm matched to the pitch gap between two people in the same bed.</li>
+                <li>Built for iPhone (iOS 26+) and Android, ringing like a built-in alarm even on silent.</li>
+                <li>Private by design: no account, no cloud upload, and no smartwatch or earbuds needed.</li>
+              </ul>
+            </div>
+            <div class="clarity-col">
+              <h3>What it isn’t</h3>
+              <ul>
+                <li>Not a voice-message or remote wake-up app for long-distance couples.</li>
+                <li>Not a vibration-only or headphone-routing alarm app.</li>
+                <li>Not a medical hearing test, and not a guarantee—if no tone fits, the app tells you instead of guessing.</li>
+              </ul>
+            </div>
+          </div>
+          <blockquote class="founder-note">
+            <p>“I built Couples Alarm because my wife and I wake up at different times. She snoozes all the time and I never hear it. Every couple’s hearing is different, which is why you can test it together for free before you rely on it.”</p>
+            <footer>— <strong>Brian Markowitz</strong>, founder · <a href="about/">Read why I built it</a></footer>
+          </blockquote>
+        </section>
+
+        <section class="home-card home-overview" aria-labelledby="how-summary-title">
+          <div class="section-head">
+            <h2 id="how-summary-title">How it works &amp; what it costs</h2>
+            <a class="section-link" href="how-it-works/">See all five steps →</a>
+          </div>
+          <ol class="home-steps">
+            <li><strong>1. One listen each</strong><span>Take turns on one phone’s built-in speaker—no headphones—and tap when you hear the tone.</span></li>
+            <li><strong>2. Bedside fit check</strong><span>Preview the suggested tone where you actually sleep. Setup finishes only when both of you confirm.</span></li>
+            <li><strong>3. Set your alarms</strong><span>Schedule one-time or weekly alarms that ring like a built-in alarm, even on silent.</span></li>
+          </ol>
+          <div class="home-pricing-strip">
+            <div><strong>Free</strong><span>Download, setup &amp; bedside fit check</span></div>
+            <div><strong>1 month</strong><span>Full access once setup is complete</span></div>
+            <div><strong>$9.99 once</strong><span>Keep full access. No subscription.</span></div>
+            <a class="strip-link" href="download/#pricing">Full pricing &amp; download →</a>
+          </div>
+        </section>
+
+        <section class="home-card home-guides" aria-labelledby="guides-title">
+          <div class="section-head">
+            <h2 id="guides-title">Guides for shared mornings</h2>
+            <a class="section-link" href="guides/">Browse all guides →</a>
+          </div>
+          <ul class="guide-grid">
+            <li><a href="wake-up-without-waking-partner/"><strong>Wake up without waking your partner</strong><span>Every practical iPhone option, compared honestly.</span></a></li>
+            <li><a href="android-alarm-without-waking-partner/"><strong>Android &amp; vibrate-only alarms</strong><span>Samsung, Pixel, and partner-safe tone options.</span></a></li>
+            <li><a href="alarm-tone-only-one-person-hears/"><strong>Alarm tone only one person hears</strong><span>Why two people hear pitches differently and how to test.</span></a></li>
+            <li><a href="can-phone-speaker-play-tone-only-one-person-hears/"><strong>Can a phone speaker really do this?</strong><span>The physics, speaker limits, and bedside evidence.</span></a></li>
+            <li><a href="best-alarm-apps-for-couples/"><strong>Best alarm apps for couples</strong><span>Couples Alarm, Silent Wake, VibeAlarm, and Sleep Cycle compared.</span></a></li>
+            <li><a href="opposite-shifts-couples-alarm/"><strong>Working opposite shifts</strong><span>Schedules, bedroom setup, and reliable alarms for shift workers.</span></a></li>
+            <li><a href="early-riser-alarm/"><strong>Early riser’s guide</strong><span>Waking before your spouse for the gym, commute, or weekends.</span></a></li>
+            <li><a href="alarm-without-smartwatch/"><strong>No Apple Watch?</strong><span>Phone-only ways to wake up without wearing a watch to bed.</span></a></li>
+            <li><a href="iphone-vibrate-only-alarm/"><strong>iPhone vibrate-only alarm</strong><span>Current iOS steps, troubleshooting, and the catches.</span></a></li>
+            <li><a href="vibration-alarm-app-alternative/"><strong>Vibration app vs. tested tone</strong><span>When a buzz works and when a tone fits better.</span></a></li>
+            <li><a href="different-wake-times/"><strong>Different wake times checklist</strong><span>A shared-morning plan you can both test safely.</span></a></li>
+          </ul>
+        </section>
+
+        <section class="home-card home-faq" aria-labelledby="home-faq-title">
+          <h2 id="home-faq-title">Frequently asked questions</h2>
+          <dl class="home-faq-list">
+            <div>
+              <dt>How does Couples Alarm wake one partner without waking the other?</dt>
+              <dd>People hear high pitches differently. Both partners take turns on one phone during a two-minute listening test, and Couples Alarm suggests a tone only when the early riser hears a pitch the sleeping partner does not. You preview it and confirm it together at the bedside before relying on it.</dd>
+            </div>
+            <div>
+              <dt>Does Couples Alarm work on both iPhone and Android?</dt>
+              <dd>Yes. Couples Alarm is available on iPhone (iOS 26 or later) via the App Store and on Android via Google Play. <a href="download/">See download and compatibility details</a>.</dd>
+            </div>
+            <div>
+              <dt>Will Couples Alarm ring if my phone is on silent?</dt>
+              <dd>Yes. Couples Alarm uses your phone’s native alarm system so scheduled alarms ring like a built-in alarm, even when your phone is on silent. Always run a real bedside test and keep a backup alarm until you confirm your setup.</dd>
+            </div>
+            <div>
+              <dt>Do we need two phones, a smartwatch, or headphones?</dt>
+              <dd>No. Setup uses one phone’s built-in speaker—no smartwatch, vibration band, headphones, or account required. Your listening responses and alarms stay on your phone.</dd>
+            </div>
+            <div>
+              <dt>What does Couples Alarm cost? Is it a subscription?</dt>
+              <dd>Download, setup, and the bedside fit check are free. Completing setup starts one calendar month of full access, followed by a $9.99 one-time U.S. purchase to keep full access. There is no subscription.</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
     </main>
 
     <footer class="page-bottom">
-        <nav class="social-nav" aria-label="Social media">
-          <ul>
-            <li><a href="https://www.instagram.com/couplesalarm/" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Instagram (opens in a new tab)"><img class="social-icon" src="assets/social-icons/instagram.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-            <li><a href="https://www.facebook.com/61592287126145" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Facebook (opens in a new tab)"><img class="social-icon" src="assets/social-icons/facebook.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-            <li><a href="https://x.com/couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on X (opens in a new tab)"><img class="social-icon" src="assets/social-icons/twitter-x.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-            <li><a href="https://www.threads.com/@couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Threads (opens in a new tab)"><img class="social-icon" src="assets/social-icons/threads.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-            <li><a href="https://www.youtube.com/@couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on YouTube (opens in a new tab)"><img class="social-icon" src="assets/social-icons/youtube.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-            <li><a href="https://www.tiktok.com/@couplesalarm2" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on TikTok (opens in a new tab)"><img class="social-icon" src="assets/social-icons/tiktok.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-          </ul>
-        </nav>
+      <div class="footer-meta">
+        <a href="about/">About</a>
+        <a href="guides/">Guides</a>
+        <a href="support/">Support</a>
+        <a href="privacy/">Privacy</a>
+      </div>
+      <nav class="social-nav" aria-label="Social media">
+        <ul>
+          <li><a href="https://www.instagram.com/couplesalarm/" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Instagram (opens in a new tab)"><img class="social-icon" src="assets/social-icons/instagram.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://www.facebook.com/61592287126145" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Facebook (opens in a new tab)"><img class="social-icon" src="assets/social-icons/facebook.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://x.com/couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on X (opens in a new tab)"><img class="social-icon" src="assets/social-icons/twitter-x.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://www.threads.com/@couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Threads (opens in a new tab)"><img class="social-icon" src="assets/social-icons/threads.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://www.youtube.com/@couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on YouTube (opens in a new tab)"><img class="social-icon" src="assets/social-icons/youtube.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://www.tiktok.com/@couplesalarm2" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on TikTok (opens in a new tab)"><img class="social-icon" src="assets/social-icons/tiktok.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+        </ul>
+      </nav>
     </footer>
   </div>
 
@@ -145,6 +331,6 @@
     </div>
   </dialog>
   <script type="module" src="assets/homepage-video.js?v=20261125-backdrop"></script>
-  <script type="module" src="assets/homepage-sound-test.js?v=20261125-fresh-test"></script>
+  <script type="module" src="assets/homepage-sound-test.js?v=20261128-lazy-css"></script>
 </body>
 </html>

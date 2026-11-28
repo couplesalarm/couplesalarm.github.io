@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Take a quick test together to see if Couples Alarm could work for you.">
+  <meta name="description" content="Take a free two-minute browser tone test together to see if a high-pitched alarm sound could reach one partner without waking the other.">
   <meta name="apple-itunes-app" content="app-id=6792771975">
   <meta name="theme-color" content="#080f20">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Couples Alarm Tone Test: Find a Sound Only One of You Hears">
-  <meta property="og:description" content="Take a two-person tone test to see whether different alarm tones could work for you.">
+  <meta property="og:description" content="Take a free two-minute browser tone test together to see if a high-pitched alarm sound could reach one partner without waking the other.">
   <meta property="og:url" content="https://couplesalarm.com/compatibility/">
   <meta property="og:image" content="https://couplesalarm.com/assets/compatibility-flow-couple.png?v=20260730">
   <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,64 @@
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
   <title>Couples Alarm Tone Test: Find a Sound Only One of You Hears</title>
   <link rel="stylesheet" href="../assets/dawn-pages.css?v=20261008-1">
-  <link rel="stylesheet" href="compatibility.css?v=20261125-fresh-test">
+  <link rel="stylesheet" href="compatibility.css?v=20261128-explainer-1">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Couples Alarm Browser Tone Test",
+          "url": "https://couplesalarm.com/compatibility/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript and Web Audio API",
+          "description": "Free two-person browser tone test that sweeps down from 17.5 kHz on your device speaker to show whether two partners hear different upper pitch limits.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why does the Couples Alarm tone test start at 17.5 kHz?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most adults stop hearing pitches somewhere between 10 kHz and 17 kHz. Starting at 17.5 kHz and sweeping downward lets each partner tap the moment a tone becomes audible, revealing any gap between the two ranges."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do we need to use the device speaker instead of headphones?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your morning alarm plays through your phone’s built-in speaker, not headphones. Testing on the speaker reflects how high frequencies actually carry in your room."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are our listening answers stored or uploaded?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The browser tone test runs entirely on your device and never sends your listening answers to any server."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://couplesalarm.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Tone Test", "item": "https://couplesalarm.com/compatibility/" }
+          ]
+        }
+      ]
+    }
+  </script>
   <script defer src="../assets/campaign-links.js?v=20261015-guides-1"></script>
   <script defer src="../assets/analytics.js?v=20261016-retry-1"></script>
 </head>
@@ -31,6 +88,7 @@
       </a>
 
       <nav aria-label="Primary navigation">
+        <a href="../guides/">Guides</a>
         <a href="../support/">Support</a>
         <a href="../privacy/">Privacy</a>
       </nav>
@@ -41,7 +99,7 @@
         <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="120" height="40">
       </a>
       <a class="test-google-play" href="https://play.google.com/store/apps/details?id=com.couplesalarm.android" target="_blank" rel="noopener" aria-label="Get it on Google Play (opens in a new tab)">
-        <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
+        <img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
       </a>
     </aside>
 
@@ -158,6 +216,26 @@
 
       <p class="error-message" data-error-message role="alert" hidden></p>
     </main>
+
+    <section class="tone-test-explainer" aria-labelledby="explainer-title">
+      <h2 id="explainer-title">About this two-person tone test</h2>
+      <p>People’s upper pitch range varies naturally with age, noise exposure, and individual biology. This browser tone test sweeps downward from 17.5 kHz so two partners can compare when each of you first hears a high-pitched sound on the same speaker, at the same volume.</p>
+      <div class="explainer-grid">
+        <div>
+          <h3>Why 17.5 kHz?</h3>
+          <p>Most adults stop hearing pitches somewhere between 10 kHz and 17 kHz. Starting above most adult ranges and sweeping down shows whether there is a band of pitch that one partner notices clearly while the other hears silence.</p>
+        </div>
+        <div>
+          <h3>Device speakers &amp; room limits</h3>
+          <p>Phone and laptop speakers roll off differently at high frequencies, and bedroom acoustics vary. Always test on the device’s built-in speaker—never headphones—and confirm any tone at your bedside in the app before relying on it. <a href="../can-phone-speaker-play-tone-only-one-person-hears/">Read about speaker limits &amp; bedside evidence</a>.</p>
+        </div>
+        <div>
+          <h3>Private by design</h3>
+          <p>Everything runs locally in your browser using the Web Audio API. No names are required, and no listening answers are stored or sent anywhere. This tool is for exploring alarm tones, not for medical or audiological diagnosis.</p>
+        </div>
+      </div>
+      <p class="explainer-links">Want to learn more? See <a href="../how-it-works/">how Couples Alarm works</a>, read <a href="../alarm-tone-only-one-person-hears/">the science behind alarm tones only one person hears</a>, or browse <a href="../guides/">all shared-morning guides</a>.</p>
+    </section>
   </div>
 
   <script type="module" src="compatibility.js?v=20261125-fresh-test"></script>

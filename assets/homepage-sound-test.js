@@ -11,13 +11,41 @@ const fallback = dialog.querySelector(".sound-test-fallback");
 let test;
 let load;
 
+const STYLESHEETS = [
+  "compatibility/compatibility.css?v=20261125-fresh-test",
+  "assets/homepage-sound-test.css?v=20261125-clearer-glass",
+];
+let stylesLoaded;
+
+function ensureStyles() {
+  if (stylesLoaded) return stylesLoaded;
+  stylesLoaded = Promise.all(
+    STYLESHEETS.map(href => new Promise(resolve => {
+      if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) {
+        resolve();
+        return;
+      }
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.addEventListener("load", () => resolve(), { once: true });
+      link.addEventListener("error", () => resolve(), { once: true });
+      document.head.append(link);
+    })),
+  );
+  return stylesLoaded;
+}
+
 async function loadTest() {
   loading.hidden = false;
   fallback.hidden = true;
   try {
     const url = new URL(trigger.href);
     url.searchParams.set("v", "20261125-fresh-test");
-    const response = await fetch(url, { mode: "same-origin" });
+    const [response] = await Promise.all([
+      fetch(url, { mode: "same-origin" }),
+      ensureStyles(),
+    ]);
     if (!response.ok) throw new Error("Could not load sound test");
     const page = new DOMParser().parseFromString(await response.text(), "text/html");
     const testBody = page.querySelector("[data-test-body]");
