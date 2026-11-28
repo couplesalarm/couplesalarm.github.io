@@ -33,7 +33,7 @@ test("keeps descriptive product copy with direct app download actions", () => {
   assert.doesNotMatch(html, /Get Couples Alarm|class="test-link"|class="cta-note"/);
   assert.doesNotMatch(html, /class="download-details"/);
   const footer = html.match(/<footer class="page-bottom">[\s\S]*?<\/footer>/)[0];
-  assert.match(footer, /class="social-nav"/);
+  assert.match(html, /class="hero-social-bar"[\s\S]*class="social-nav"/);
   assert.doesNotMatch(footer, /Partner with us|How it works|pricing|Google Play|Free setup/);
   assert.match(html, /<a href="how-it-works\/">How it works<\/a>\s*<a href="guides\/">Guides<\/a>/);
   assert.match(html, /<a class="app-store-link" href="https:\/\/apps\.apple\.com\/us\/app\/couples-alarm\/id6792771975">[\s\S]*alt="Download on the App Store"/);
