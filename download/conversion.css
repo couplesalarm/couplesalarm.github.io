@@ -56,3 +56,19 @@
   .try-first img { width: min(100%, 12rem); margin-inline: auto; }
 }
 .install-page :is(.price-path, .pricing-notes) li { max-width: none; }
+
+/* App Store reviews strip */
+.download-reviews { padding: 1.7rem; border: 1px solid var(--border); border-radius: 1.25rem; background: rgb(12 22 40 / 94%); }
+.download-reviews-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1.1rem; }
+.download-reviews-head h2 { margin: 0; font-size: 1.35rem; }
+.download-reviews-head a { color: var(--aqua); font-size: 0.9rem; font-weight: 650; text-decoration: none; }
+.download-reviews-head a:hover { text-decoration: underline; }
+.download-reviews-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.download-reviews-grid blockquote { margin: 0; padding: 0.15rem 0 0.15rem 1.15rem; border-left: 2px solid rgb(164 232 240 / 45%); }
+.download-reviews-grid .review-stars { margin: 0 0 0.4rem; color: var(--signal); font-size: 0.9rem; letter-spacing: 0.12em; }
+.download-reviews-grid p { margin: 0; color: var(--ink); font-size: 0.95rem; line-height: 1.6; }
+.download-reviews-grid footer { margin-top: 0.55rem; color: var(--muted); font-size: 0.84rem; }
+@media (max-width: 760px) {
+  .download-reviews { padding: 1.2rem; }
+  .download-reviews-grid { grid-template-columns: minmax(0, 1fr); }
+}
