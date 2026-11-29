@@ -11,8 +11,11 @@ import { dismissOnBackdrop } from "./dialog-backdrop.js?v=20261125";
   let inView = !("IntersectionObserver" in window);
   let autoplayBlocked = false;
 
+  // Phones show the still poster with Play and never start the hero on their own.
+  const phone = window.matchMedia("(max-width: 767px)");
+
   const canPreview = () =>
-    inView && !document.hidden && !dialog.open && !soundTest?.open && !autoplayBlocked;
+    !phone.matches && inView && !document.hidden && !dialog.open && !soundTest?.open && !autoplayBlocked;
 
   function syncPreview() {
     if (!canPreview()) {
@@ -35,12 +38,32 @@ import { dismissOnBackdrop } from "./dialog-backdrop.js?v=20261125";
     new MutationObserver(() => {
       syncPreview();
       if (soundTest.open) walkthrough.pause();
-      else if (!document.hidden) walkthrough.play().catch(() => {});
+      else if (!document.hidden && !phone.matches) walkthrough.play().catch(() => {});
     }).observe(soundTest, { attributes: true, attributeFilter: ["open"] });
     walkthrough.addEventListener("play", () => {
-      if (soundTest.open) walkthrough.pause();
+      if (soundTest.open || phone.matches) walkthrough.pause();
     });
   }
+
+  // Crossing the phone width (rotation, resize) swaps between poster and motion.
+  function syncPhone() {
+    if (phone.matches) {
+      walkthrough.pause();
+      if (preview.hasAttribute("src")) {
+        preview.pause();
+        preview.removeAttribute("src");
+        preview.load(); // Back to the poster, not a stopped frame.
+      }
+    } else {
+      // Its <source> is skipped on phones, so ask again once it applies.
+      if (!walkthrough.currentSrc) walkthrough.load();
+      if (!soundTest?.open) walkthrough.play().catch(() => {});
+      syncPreview();
+    }
+  }
+  if (phone.addEventListener) phone.addEventListener("change", syncPhone);
+  else phone.addListener(syncPhone);
+  if (phone.matches) syncPhone();
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => {

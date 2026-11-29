@@ -16,7 +16,7 @@ test("retains the story and animates the app showcase in the dawn landing", () =
   assert.match(html, /class="hero-copy"/);
   assert.match(html, /class="product-preview"/);
   assert.match(html, /class="app-showcase" aria-label="Couples Alarm walkthrough/);
-  assert.match(html, /<video autoplay muted loop playsinline[^>]*poster="assets\/setup-together-300\.webp[^"]*"[^>]*>\s*<source src="assets\/couples-alarm-walkthrough\.mp4" type="video\/mp4">/);
+  assert.match(html, /<video autoplay muted loop playsinline[^>]*poster="assets\/setup-together-300\.webp[^"]*"[^>]*>\s*<source src="assets\/couples-alarm-walkthrough\.mp4" type="video\/mp4" media="not all and \(max-width: 767px\)">/);
   assert.match(html, /assets\/couples-alarm-preview-poster-576\.webp\?v=20261016/);
   assert.match(html, /assets\/couples-alarm-preview\.mp4\?v=20261116-720p/);
   assert.match(html, /class="dawn-scene" aria-hidden="true"/);
