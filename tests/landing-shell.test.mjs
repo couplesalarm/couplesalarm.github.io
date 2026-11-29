@@ -57,7 +57,7 @@ test("permits responsive reflow and keeps controls in the video player", () => {
 });
 
 test("puts the sound test directly before the store badges", () => {
-  assert.match(html, /class="hero-lede"[^>]*>[^<]*<\/p>\s*<div class="hero-actions">\s*<a class="tone-test-primary" href="compatibility\/">\s*<img class="tone-test-wave"[^>]*alt="" aria-hidden="true">\s*<span>Try the sound test<\/span>\s*<\/a>\s*<div class="app-badges">/);
+  assert.match(html, /class="hero-lede"[^>]*>[^<]*<\/p>\s*<div class="hero-actions">\s*<a class="tone-test-primary" href="compatibility\/">\s*<img class="tone-test-wave"[^>]*alt="" aria-hidden="true">\s*<span class="tone-test-desktop-label">Try the sound test<\/span>\s*<span class="tone-test-mobile-copy">\s*<span>Try it together<\/span>\s*<small>Free 2-minute tone check<\/small>\s*<\/span>\s*<span class="tone-test-mobile-play" aria-hidden="true">▶<\/span>\s*<\/a>\s*<div class="app-badges">/);
   assert.doesNotMatch(html, /About 2 minutes|free two-minute sound test|Hear it for yourself/i);
 });
 

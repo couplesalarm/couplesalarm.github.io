@@ -501,3 +501,45 @@ h1 span { color: var(--signal); }
 @media (max-width: 360px) {
   .hero .app-badges .google-play-link { --badge-height: min(2.7rem, 19vw); }
 }
+
+
+/* The mobile listening invitation keeps the original action and link. */
+.tone-test-mobile-copy, .tone-test-mobile-play { display: none; }
+@media (max-width: 767px) {
+  .hero .tone-test-primary {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 57px;
+    padding: 0.45rem 0.85rem;
+    border: 0;
+    border-block: 1px solid #dfdddc;
+    border-radius: 0;
+    background: #211c2d;
+    color: #fff1e9;
+    box-shadow: none;
+    font-size: 1rem;
+    font-weight: 730;
+    line-height: 1.15;
+  }
+  .hero .tone-test-primary:hover { background: #30263a; }
+  .hero .tone-test-wave, .tone-test-desktop-label { display: none; }
+  .tone-test-mobile-copy { display: block; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+  .tone-test-mobile-copy small {
+    display: block;
+    margin-top: 0.22rem;
+    color: #ead5ce;
+    font-size: 0.72rem;
+    font-weight: 520;
+  }
+  .tone-test-mobile-play {
+    display: grid;
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffd0ba;
+    color: #3c2430;
+    font-size: 0.7rem;
+  }
+}
