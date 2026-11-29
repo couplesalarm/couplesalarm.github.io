@@ -134,6 +134,13 @@ test("phone order is headline, explanation, sound test, poster, badges and rever
   assert.equal(page.expanded(), "false");
 });
 
+test("moving from phones to desktop returns the disclosure focus to How it works", () => {
+  const page = homepage();
+  page.button.focus();
+  page.cross(false);
+  assert.equal(doc.activeElement, page.links[0]);
+});
+
 test("wide screens keep the source order and ignore the phone disclosure handlers", () => {
   const page = homepage({ matches: false, room: 1200 });
   assert.deepEqual(page.hero.order, DESKTOP_HERO);
@@ -207,7 +214,9 @@ test("phone styles keep 44px targets, an uncropped capped poster and no decorati
   assert.match(phoneCss, /\.hero-media \{[^}]*width: min\(100%, 11\.5rem, 26svh\)/);
   assert.match(phoneCss, /\.app-showcase \{ display: none; \}/);
   assert.match(phoneCss, /\.nav-panel\[hidden\] \{ display: none; \}/);
-  assert.doesNotMatch(phoneCss, /object-fit|aspect-ratio|max-height|\border:/);
+  assert.match(phoneCss, /\.nav-panel \{[^}]*min-width: min\(11rem, 100%\)/);
+  assert.match(phoneCss, /\.home-faq-list summary \{ overflow-wrap: anywhere; \}/);
+  assert.doesNotMatch(phoneCss, /object-fit: cover|aspect-ratio|max-height|\border:/);
   // Outside the phone block the disclosure leaves the original row untouched.
   assert.match(css.slice(0, css.indexOf("/* Phones.")), /\.nav-toggle \{ display: none; \}\s*\.nav-panel \{ display: contents; \}/);
 });

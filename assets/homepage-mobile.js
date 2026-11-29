@@ -65,7 +65,12 @@
     }
   }
 
+  let toggleHadFocus = false;
+  document.addEventListener("focusin", event => { toggleHadFocus = event.target === button; });
+
   function layout() {
+    const returnToFirstLink = !phone.matches && (document.activeElement === button
+      || (toggleHadFocus && document.activeElement === document.body));
     keepFocus(() => {
       if (phone.matches) {
         if (badges.parentNode !== hero) hero.append(badges);
@@ -76,6 +81,7 @@
         setOpen(true); // Wide screens list every link; the button is not rendered.
       }
     });
+    if (returnToFirstLink) first.focus({ preventScroll: true });
     fitNav();
   }
 

@@ -437,6 +437,9 @@ h1 span { color: var(--signal); }
 
 /* Phones. Keep 767px in step with homepage-mobile.js and homepage-video.js. */
 @media (max-width: 767px) {
+  main, .home-details, .home-faq-list { grid-template-columns: minmax(0, 1fr); }
+  .home-pricing-strip .strip-link { white-space: normal; }
+  .home-faq-list summary { overflow-wrap: anywhere; }
   .hero-fold { grid-template-columns: minmax(0, 1fr); }
   .site-header[data-nav] {
     position: relative;
@@ -471,7 +474,7 @@ h1 span { color: var(--signal); }
     right: 0;
     display: grid;
     width: max-content;
-    min-width: 11rem;
+    min-width: min(11rem, 100%);
     max-width: 100%;
     padding: 0.4rem;
     border: 1px solid #777886;
@@ -490,4 +493,11 @@ h1 span { color: var(--signal); }
   .hero-media { display: block; width: min(100%, 11.5rem, 26svh); min-width: 6.5rem; }
   .app-showcase { display: none; }
   .hero > .app-badges { width: 100%; max-width: 32rem; margin-inline: auto; justify-content: center; }
+  .hero .app-badges .app-store-link { max-width: 100%; }
+  .hero .app-badges .app-store-link img { max-width: 100%; object-fit: contain; }
+  .hero .app-badges .google-play-link { --badge-height: min(3rem, 19vw); min-height: 44px; }
+}
+
+@media (max-width: 360px) {
+  .hero .app-badges .google-play-link { --badge-height: min(2.7rem, 19vw); }
 }
