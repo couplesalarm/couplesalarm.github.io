@@ -429,3 +429,65 @@ h1 span { color: var(--signal); }
 @media (max-width: 540px) {
   .tone-test-primary { width: 100%; }
 }
+
+/* Primary navigation disclosure, added by homepage-mobile.js. Off phones the
+   panel dissolves into the original row of links. */
+.nav-toggle { display: none; }
+.nav-panel { display: contents; }
+
+/* Phones. Keep 767px in step with homepage-mobile.js and homepage-video.js. */
+@media (max-width: 767px) {
+  .hero-fold { grid-template-columns: minmax(0, 1fr); }
+  .site-header[data-nav] {
+    position: relative;
+    z-index: 10;
+    flex-wrap: nowrap;
+    min-height: 3.25rem;
+    padding-block: 0.25rem;
+    gap: 0.5rem;
+  }
+  .site-header[data-nav] .brand { flex: none; white-space: nowrap; }
+  .site-header[data-nav] nav { width: auto; flex: none; flex-wrap: nowrap; align-items: center; gap: 0.5rem; }
+  .site-header[data-nav="menu"] .brand { flex: 0 1 auto; min-width: 0; white-space: normal; }
+  .nav-toggle {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.6rem;
+    border: 1px solid rgb(244 241 233 / 55%);
+    border-radius: 0.6rem;
+    background: rgb(8 15 32 / 70%);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .site-header .nav-toggle:focus-visible, .site-header .nav-panel a:focus-visible { outline-offset: 2px; }
+  .nav-panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    display: grid;
+    width: max-content;
+    min-width: 11rem;
+    max-width: 100%;
+    padding: 0.4rem;
+    border: 1px solid #777886;
+    border-radius: 0.8rem;
+    background: var(--night);
+    box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 55%);
+  }
+  .nav-panel[hidden] { display: none; }
+  .site-header .nav-panel a { padding-inline: 0.75rem; font-size: 0.9rem; white-space: normal; }
+
+  .hero { gap: 1rem; padding-block: 1rem 1.75rem; }
+  h1 { font-size: clamp(1.5rem, calc(0.6rem + 5.6vw), 3.6rem); }
+  .hero-lede { margin-top: 0.75rem; line-height: 1.45; }
+  .hero-actions { margin-top: 1rem; gap: 1rem; }
+  /* The poster keeps its whole 9:16 frame; only its size is capped. */
+  .hero-media { display: block; width: min(100%, 11.5rem, 26svh); min-width: 6.5rem; }
+  .app-showcase { display: none; }
+  .hero > .app-badges { width: 100%; max-width: 32rem; margin-inline: auto; justify-content: center; }
+}
