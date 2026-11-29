@@ -57,7 +57,7 @@ test("permits responsive reflow and keeps controls in the video player", () => {
 });
 
 test("puts the sound test directly before the store badges", () => {
-  assert.match(html, /class="hero-lede"[^>]*>[^<]*<\/p>\s*<div class="hero-actions">\s*<a class="tone-test-primary" href="compatibility\/">\s*<img class="tone-test-wave"[^>]*alt="" aria-hidden="true">\s*<span class="tone-test-desktop-label">Try the sound test<\/span>\s*<span class="tone-test-mobile-copy">\s*<span>Try it together<\/span>\s*<small>Free 2-minute tone check<\/small>\s*<\/span>\s*<span class="tone-test-mobile-play" aria-hidden="true">▶<\/span>\s*<\/a>\s*<div class="app-badges">/);
+  assert.match(html, /class="hero-lede"[^>]*>[^<]*<\/p>\s*<div class="hero-actions">\s*<a class="tone-test-primary" href="compatibility\/">\s*<img class="tone-test-wave"[^>]*alt="" aria-hidden="true">\s*<span class="tone-test-copy">\s*<span>Try together<\/span>\s*<small>Free 2-minute tone check<\/small>\s*<\/span>\s*<span class="tone-test-mobile-wave" aria-hidden="true">(?:<i><\/i>){5}<\/span>\s*<\/a>\s*<div class="app-badges">/);
   assert.doesNotMatch(html, /About 2 minutes|free two-minute sound test|Hear it for yourself/i);
 });
 
@@ -98,7 +98,10 @@ test("sound test button has a visible boundary and animated waveform", () => {
   assert.match(css, /tone-test-primary:focus-visible \{ outline: 3px/);
 });
 
-test("homepage media has no separate motion controls or gating", () => {
+test("homepage has one decorative waveform and respects reduced motion", () => {
   const source = [html, css, videoScript].join("\n");
-  assert.doesNotMatch(source, /preview-toggle|Pause preview|Resume preview|wave-toggle|prefers-reduced-motion/);
+  assert.doesNotMatch(source, /preview-toggle|Pause preview|Resume preview|wave-toggle/);
+  assert.match(css, /@media \(max-width: 767px\) and \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\.tone-test-mobile-wave i \{ animation: tone-wave-breathe/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.tone-test-wave \{ animation: none/);
+  assert.doesNotMatch(html, /tone-test-mobile-play/);
 });
