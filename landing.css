@@ -521,17 +521,17 @@ h1 span { color: var(--signal); }
     width: 100%;
     min-height: 57px;
     padding: 0.45rem 0.85rem;
-    border: 0;
-    border-block: 1px solid #dfdddc;
-    border-radius: 0;
-    background: #211c2d;
+    border: 1px solid #dba994;
+    border-radius: 0.85rem;
+    background: #372c43;
     color: #fff1e9;
-    box-shadow: none;
+    box-shadow: 0 3px 0 #1d1728, inset 0 1px 0 rgb(255 230 218 / 16%);
     font-size: 1rem;
     font-weight: 730;
     line-height: 1.15;
   }
-  .hero .tone-test-primary:hover { background: #30263a; }
+  .hero .tone-test-primary:hover { background: #45334d; }
+  .hero .tone-test-primary:active { box-shadow: inset 0 1px 2px #1d1728; }
   .hero .tone-test-wave { display: none; }
   .tone-test-copy small { color: #ead5ce; font-size: 0.72rem; font-weight: 520; }
   .tone-test-mobile-wave {
