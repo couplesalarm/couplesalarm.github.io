@@ -3,7 +3,7 @@
 \i tests/sql/reliability.sql
 \i supabase/migrations/20261016234000_add_beta_android_funnel.sql
 \i supabase/migrations/20261017053500_group_growth_pages_by_real_path.sql
-\i supabase/migrations/20261204010340_add_shorts_website_acquisition.sql
+\i supabase/migrations/20261204012152_add_shorts_website_acquisition.sql
 begin;
 insert into public.couples_alarm_page_views(path, visitor_hash, event_type, campaign, event_key, qa_reason)
 select path, repeat('s',32), event_type, campaign, md5(receipt), qa_reason
