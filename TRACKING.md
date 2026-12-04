@@ -582,12 +582,11 @@ tone check as an install, trial or purchase.
    `record-page-view` and `get-growth-metrics` functions before publishing
    the website. Use `ct=tracking_qa` for a controlled live readback. Check each
    event type and its exclusion from the report.
-2. Android Google Ads attribution should use the existing Play developer
-   account's native Google Play actions for downloads and paid in-app
-   purchases, if the link is approved. Use one reporting action for each
-   outcome and do not import a separate SDK event for the same purchase.
-   Verify the product identity, action status and source before use. Keep the
-   new actions Secondary and out of custom campaign goals while validating.
+2. Android Google Ads attribution uses the linked Play developer account's
+   native Google Play actions for downloads and paid in-app purchases. Use
+   one reporting action for each outcome to prevent double counting. Verify
+   the product identity, action status, and source before use. Keep the
+   actions Secondary and outside custom campaign goals while validating.
 3. Use Apple campaign reports for iPhone measurement without a new SDK.
    Confirm the exact campaign token and use Apple's definitions and privacy
    thresholds. Google Ads attribution for iPhone requires a separate supported
@@ -603,9 +602,29 @@ tone check as an install, trial or purchase.
    deployment. Use an isolated test property and Tag Assistant to check allowed
    and denied paths. Keep campaign bidding as-is until paid outcomes are
    verified.
-5. Native activation measurement would require an explicit change to the
-   apps' published privacy disclosures. If approved, send only opt-in milestone
-   events from the first committed trial start, with no hearing data or device
-   IDs. A restore, relaunch, repeated setup, debug entitlement, or sandbox
-   purchase does not start a new reportable trial. Verify eligible and
-   ineligible transitions on each platform before connecting an Ads action.
+5. Send an opt-in activation signal only after the first committed native
+   trial start, with no hearing data or device IDs. A restore, relaunch,
+   repeated setup, debug entitlement, or sandbox purchase does not start a new
+   reportable trial. Verify eligible and ineligible transitions on each
+   platform. Keep these activations in Supabase.
+
+### Optional native free-month counts
+
+The opt-in in the native free-month screen applies to one newly started trial.
+The app can queue an immediate retry of the same random receipt. The receipt
+does not identify the installation or the device and is never saved by the
+app. The receiver stores only its hash, the reported platform, and the UTC
+date of receipt. Read counts with the service-role-only
+`couples_alarm_native_trial_counts(from_day, until_day)` report. Its end date
+is exclusive. These counts cover consenting, successfully delivered signals
+from the apps. They do not measure the total number of trials, establish ad
+attribution, or feed bidding. The public client key cannot authenticate a
+device, so this count is not evidence for billing or entitlements.
+
+Validate requests and rejection cases with `node --test tests/native-trial-count.test.mjs`.
+Run `tests/sql/native-trial-count.sql` on a dedicated local Postgres cluster on
+127.0.0.1 port 55441. In production, verify that the endpoint rejects all
+requests while `NATIVE_TRIAL_COUNTS_ENABLED` is unset. Use an isolated project
+with the setting enabled for full delivery QA. Publish the website and
+store disclosures before enabling collection. Keep the production switch
+off until the validated client releases and their store disclosures are live.

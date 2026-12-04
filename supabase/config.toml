@@ -33,3 +33,7 @@ verify_jwt = false
 # abuse; no public inquiry reads. WORK_INQUIRIES_ENABLED=false is the emergency off switch.
 [functions.submit-work-inquiry]
 verify_jwt = false
+
+# Disabled unless NATIVE_TRIAL_COUNTS_ENABLED=true. Handler validates the publishable key.
+[functions.record-native-trial]
+verify_jwt = false
