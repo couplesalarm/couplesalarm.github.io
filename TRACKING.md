@@ -609,3 +609,23 @@ tone check as an install, trial or purchase.
    IDs. A restore, relaunch, repeated setup, debug entitlement, or sandbox
    purchase does not start a new reportable trial. Verify eligible and
    ineligible transitions on each platform before connecting an Ads action.
+
+### Optional native free-month counts
+
+The opt-in in the native free-month screen applies to one newly started trial.
+The app can queue an immediate retry of the same random receipt. The receipt
+does not identify the installation or the device and is never saved by the
+app. The receiver stores only its hash, the reported platform, and the UTC
+date of receipt. Read counts with the service-role-only
+`couples_alarm_native_trial_counts(from_day, until_day)` report. Its end date
+is exclusive. These counts cover consenting, successfully delivered signals
+from the apps. They do not measure the total number of trials, establish ad
+attribution, or feed bidding. The public client key cannot authenticate a
+device, so this count is not evidence for billing or entitlements.
+
+Validate requests and rejection cases with `node --test tests/native-trial-count.test.mjs`.
+Run `tests/sql/native-trial-count.sql` on a dedicated local Postgres cluster on
+127.0.0.1 port 55441. In production, verify that the endpoint rejects all
+requests while `NATIVE_TRIAL_COUNTS_ENABLED` is unset. Use an isolated project
+with the setting enabled for full delivery QA. Publish the website and store
+disclosures together with the corresponding validated native release.
