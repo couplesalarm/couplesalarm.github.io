@@ -9,7 +9,7 @@ select :'HOST' = '127.0.0.1' and :'PORT' = '55441' as local_test \gset
 create role anon;
 create role authenticated;
 create role service_role bypassrls;
-\i supabase/migrations/20261204031751_add_opt_in_native_trial_counts.sql
+\i supabase/migrations/20261204034942_add_opt_in_native_trial_counts.sql
 set timezone = 'UTC';
 
 do $$ begin
