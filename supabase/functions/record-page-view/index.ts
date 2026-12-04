@@ -1,6 +1,9 @@
 const allowedOrigins = new Set(["https://couplesalarm.com", "https://www.couplesalarm.com"]);
 const publicPaths = new Set(["/wake-up-without-waking-partner/", "/android-alarm-without-waking-partner/", "/can-phone-speaker-play-tone-only-one-person-hears/", "/opposite-shifts-couples-alarm/", "/iphone-vibrate-only-alarm/", "/alarm-without-smartwatch/", "/vibration-alarm-app-alternative/", "/early-riser-alarm/", "/best-alarm-apps-for-couples/", "/alarm-tone-only-one-person-hears/", "/", "/guides/", "/about/", "/how-it-works/", "/compatibility/", "/different-wake-times/", "/download/", "/support/", "/privacy/", "/beta/android/"]);
-const campaigns = new Set(["owned_website", "paid_facebook_iphone", "paid_instagram_iphone", "paid_instagram_snooze_v14", "paid_ig_snooze_asian_v15", "paid_ig_snooze_white_v15", "paid_ig_snooze_black_v15", "paid_youtube_iphone", "paid_tiktok_iphone", "tracking_qa"]);
+const campaigns = new Set(["two_store_shorts_20261129", "owned_website", "paid_facebook_iphone", "paid_instagram_iphone", "paid_instagram_snooze_v14", "paid_ig_snooze_asian_v15", "paid_ig_snooze_white_v15", "paid_ig_snooze_black_v15", "paid_youtube_iphone", "paid_tiktok_iphone", "tracking_qa"]);
+
+const acquisitionEvents = new Set(["play_store_click", "tone_check_complete"]);
+const toneCheckPaths = new Set(["/", "/compatibility/"]);
 
 function corsHeaders(origin) {
   return {
@@ -80,16 +83,20 @@ export async function handleRequest(request, env = name => Deno.env.get(name), f
     const eventType = body.event_type || "page_view";
     const diagnostic = ["app_store_visible", "foreground_10s"].includes(eventType);
     const betaClick = ["beta_group_click", "beta_optin_click", "beta_play_click"].includes(eventType);
-    if (!path || !["page_view", "app_store_click", "app_store_visible", "foreground_10s"].includes(eventType) && !betaClick) return respond(400);
+    const acquisition = acquisitionEvents.has(eventType);
+    if (!path || !["page_view", "app_store_click", "app_store_visible", "foreground_10s"].includes(eventType) &&
+        !betaClick && !acquisition) return respond(400);
+    if (eventType === "tone_check_complete" && !toneCheckPaths.has(path)) return respond(400);
+    if (eventType === "play_store_click" && path === "/beta/android/") return respond(400);
     // Android beta step clicks are only meaningful from the beta page itself.
-    // Home and How It Works Google Play badges also send the listing click.
+    // Older cached public pages still use beta_play_click for their listing links.
     const homeListingClick = eventType === "beta_play_click" && ["/", "/how-it-works/"].includes(path);
     if (betaClick && path !== "/beta/android/" && !homeListingClick) return respond(400);
     const measured = body.diagnostics_version === 1;
     const tokenValid = typeof body.event_token === "string" &&
       /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.event_token);
     const reliable = body.delivery_version === 1;
-    if (body.delivery_version !== undefined && !reliable) return respond(400);
+    if (!reliable && (acquisition || body.delivery_version !== undefined)) return respond(400);
     if (reliable && (!tokenValid || !validEventDay(body.event_day))) return respond(400);
     if (diagnostic && (!measured || !tokenValid)) return respond(400);
     const campaign = campaigns.has(body.campaign) ? body.campaign : null;

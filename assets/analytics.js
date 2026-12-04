@@ -1,4 +1,4 @@
-// Cookieless first-party page views and App Store click counts.
+// Cookieless first-party website acquisition events.
 // Never collect listening answers, full referrer URLs, or arbitrary query values.
 (function () {
   "use strict";
@@ -7,7 +7,7 @@
   const context = window.couplesAlarmCampaign;
   if (!context || window.couplesAlarmAnalyticsStarted) return; // The shared helper enforces host and Do Not Track limits.
   window.couplesAlarmAnalyticsStarted = true;
-  const { source, decorate } = context;
+  const { source, decorate, playListing } = context;
   // All-or-nothing capability marker keeps older/unsupported loads out of the
   // diagnostic denominator. No browser storage, high-entropy probes or session ID.
   const diagnostics = typeof IntersectionObserver === "function" &&
@@ -22,6 +22,7 @@
   let deliveryGeneration = 0, pageLeaving = false;
   const doNotTrack = () => window.doNotTrack === "1" || navigator.doNotTrack === "1" ||
     navigator.doNotTrack === "yes" || navigator.msDoNotTrack === "1";
+  const requiresEventKey = new Set(["play_store_click", "tone_check_complete"]);
   const clock = () => window.performance?.now ? window.performance.now() : Date.now();
   const cancelTimer = (timers, id) => { clearTimeout(id); timers.delete(id); };
   const later = (timers, callback, delay) => {
@@ -42,7 +43,7 @@
   }
   const send = function (event, campaign) {
     try {
-      if (doNotTrack() || pageLeaving) return;
+      if (doNotTrack() || pageLeaving || (!safeDelivery && requiresEventKey.has(event))) return;
       // Freeze the complete payload once: every retry represents this event,
       // even if the link, path, day, visibility or source changes afterwards.
       const body = JSON.stringify({ path: window.location.pathname, referrer, event_type: event, campaign,
@@ -51,7 +52,7 @@
           event_day: new Date().toISOString().slice(0, 10) } :
           diagnosticTypes.has(event) ? { event_token: window.crypto.randomUUID() } : {}) });
       const options = { method: "POST", headers: { "Content-Type": "application/json", apikey: PUBLIC_KEY },
-        body, keepalive: true, mode: "cors", credentials: "omit", cache: "no-store" };
+        body, keepalive: true, mode: "cors", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
       // Without secure event tokens + cancellation support, preserve a single
       // legacy attempt. Never enable retries that the server cannot deduplicate.
       if (!safeDelivery) { fetch(ENDPOINT, options).catch(function () {}); return; }
@@ -85,21 +86,16 @@
       void attempt(0);
     } catch (_) {}
   };
-  // Android beta page step buttons: tester group, Google Play opt-in, install.
-  // Counted like App Store clicks, only on /beta/android/ and only by step type.
-  // Home and How It Works Google Play badges have no first-party landing page, so each
-  // listing click is counted here too. The payload path keeps the two apart.
-  const betaStep = function (link) {
-    const betaPage = window.location.pathname === "/beta/android/";
-    const homePage = ["/", "/index.html", "/how-it-works/", "/how-it-works/index.html"].includes(window.location.pathname);
-    if ((!betaPage && !homePage) || !link?.href) return null;
+  // Keep beta steps in their existing funnel and count public listing clicks separately.
+  const androidClick = function (link) {
+    if (!link?.href) return null;
+    const betaPage = window.location.pathname.replace(/index\.html$/, "") === "/beta/android/";
     try {
       const url = new URL(link.href);
-      if (url.protocol !== "https:") return null;
-      if (betaPage && url.hostname === "groups.google.com" && url.pathname.startsWith("/g/couples-alarm-android-beta")) return "beta_group_click";
-      if (betaPage && url.hostname === "play.google.com" && url.pathname === "/apps/testing/com.couplesalarm.android") return "beta_optin_click";
-      if (url.hostname === "play.google.com" && url.pathname === "/store/apps/details" &&
-          url.searchParams.get("id") === "com.couplesalarm.android") return "beta_play_click";
+      if (playListing(url)) return betaPage ? "beta_play_click" : "play_store_click";
+      if (!betaPage || url.protocol !== "https:") return null;
+      if (url.hostname === "groups.google.com" && url.pathname.startsWith("/g/couples-alarm-android-beta")) return "beta_group_click";
+      if (url.hostname === "play.google.com" && url.pathname === "/apps/testing/com.couplesalarm.android") return "beta_optin_click";
     } catch (_) {}
     return null;
   };
@@ -110,11 +106,14 @@
     const link = event.target?.closest?.("a[href]");
     const token = decorate(link);
     if (token) send("app_store_click", token);
-    const beta = betaStep(link);
-    if (beta) send(beta, source);
+    const android = androidClick(link);
+    if (android) send(android, source);
   };
   document.addEventListener("click", activate, true);
   document.addEventListener("auxclick", activate, true);
+  document.addEventListener("couplesalarm:tone-check-complete", () => {
+    send("tone_check_complete", source);
+  });
   let started = false;
   const pageView = function () {
     if (started) return;

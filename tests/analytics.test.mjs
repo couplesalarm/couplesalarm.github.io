@@ -53,6 +53,7 @@ const untaggedPages = [
 // Runs assets/analytics.js against a stub browser and reports what it sent.
 const run = ({
   record = true,
+  reliable = false,
   hostname = "couplesalarm.com",
   pathname = "/compatibility/",
   search = "?utm=x",
@@ -81,6 +82,14 @@ const run = ({
       return { catch: () => {} };
     },
   };
+  if (reliable) {
+    Object.assign(sandbox, { crypto, AbortController, setTimeout, clearTimeout, addEventListener() {} });
+    const fetch = sandbox.fetch;
+    sandbox.fetch = async (...args) => {
+      fetch(...args);
+      return { ok: true };
+    };
+  }
   sandbox.window = sandbox;
   sandbox.window.location = { hostname, pathname, search };
   vm.createContext(sandbox);
@@ -95,6 +104,7 @@ const run = ({
       listeners.click?.({ target: { closest: () => link } });
       return link.href;
     },
+    completeToneCheck: () => listeners["couplesalarm:tone-check-complete"]?.(),
     firePrerenderingChange: () => listeners.prerenderingchange?.(),
   };
 };
@@ -428,12 +438,12 @@ test("counts Android beta step button clicks by step, only on /beta/android/", (
   }
 });
 
-test("counts the home and How It Works Google Play badge once, and only that link", () => {
+test("counts public Google Play listing clicks once and separates beta steps", () => {
   const listing = "https://play.google.com/store/apps/details?id=com.couplesalarm.android";
-  for (const pathname of ["/", "/index.html", "/how-it-works/", "/how-it-works/index.html"]) {
-    const result = run({ pathname, hrefs: [] });
+  for (const pathname of ["/", "/index.html", "/how-it-works/", "/download/", "/compatibility/"]) {
+    const result = run({ pathname, hrefs: [], reliable: true });
     result.clickInternal(listing);
-    const clicks = result.sent.filter(call => call.body.event_type === "beta_play_click");
+    const clicks = result.sent.filter(call => call.body.event_type === "play_store_click");
     assert.equal(clicks.length, 1);
     assert.equal(clicks[0].body.path, pathname);
     for (const href of ["https://groups.google.com/g/couples-alarm-android-beta/about", "https://play.google.com/apps/testing/com.couplesalarm.android"]) {
@@ -441,5 +451,40 @@ test("counts the home and How It Works Google Play badge once, and only that lin
       other.clickInternal(href);
       assert.ok(other.sent.every(call => !call.body.event_type?.startsWith("beta_")));
     }
+  }
+});
+
+test("the exact Shorts tag carries to both stores without forwarding click IDs", () => {
+  const campaign = "two_store_shorts_20261129";
+  const tuple = `utm_source=youtube&utm_medium=paid_video&utm_campaign=${campaign}`;
+  const [ios, android] = ["https://apps.apple.com/us/app/couples-alarm/id6792771975", "https://play.google.com/store/apps/details?id=com.couplesalarm.android"];
+  const site = run({ pathname: "/", search: `?${tuple}&gclid=private-click`, hrefs: [ios, android], reliable: true });
+  assert.equal(site.sent[0].body.campaign, campaign);
+  assert.equal(new URL(site.links[0].href).searchParams.get("ct"), campaign);
+  const play = new URL(site.links[1].href);
+  assert.equal(play.searchParams.get("referrer"), tuple);
+  assert.equal(play.searchParams.get("id"), "com.couplesalarm.android");
+  assert.equal(play.searchParams.has("gclid"), false);
+  assert.equal(new URL(site.clickInternal("/compatibility/")).search, `?ct=${campaign}`);
+  site.clickInternal(play.href);
+  site.completeToneCheck();
+  assert.deepEqual(site.sent.map(row => row.body.event_type), ["page_view", "play_store_click", "tone_check_complete"]);
+  assert.ok(site.sent.every(row => row.body.campaign === campaign && row.body.delivery_version === 1));
+  assert.equal(new Set(site.sent.map(row => row.body.event_token)).size, 3);
+  assert.doesNotMatch(JSON.stringify(site.sent.map(row => row.body)), /gclid|private-click|answer|frequency|result/);
+  const qa = run({ search: `?${tuple}&ct=tracking_qa`, hrefs: [ios, android], reliable: true });
+  assert.equal(qa.sent[0].body.campaign, "tracking_qa");
+  assert.equal(new URL(qa.links[1].href).searchParams.has("referrer"), false);
+  const almost = run({ search: `?${tuple.replace("paid_video", "organic")}`, hrefs: [ios, android] });
+  assert.equal(almost.sent[0].body.campaign, null);
+  assert.equal(new URL(almost.links[1].href).searchParams.has("referrer"), false);
+});
+
+test("web tone-check and Play click events require safe delivery and respect Do Not Track", () => {
+  for (const options of [{ reliable: false }, { reliable: true, dnt: "1" }]) {
+    const site = run(options);
+    site.completeToneCheck();
+    site.clickInternal("https://play.google.com/store/apps/details?id=com.couplesalarm.android");
+    assert.ok(site.sent.every(row => row.body.event_type === "page_view"));
   }
 });

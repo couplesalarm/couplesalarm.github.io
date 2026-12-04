@@ -1,4 +1,4 @@
-import { mountSoundTest } from "../compatibility/compatibility.js?v=20261125-fresh-test";
+import { mountSoundTest } from "../compatibility/compatibility.js?v=20261203-measurement";
 import { dismissOnBackdrop } from "./dialog-backdrop.js?v=20261125";
 
 const trigger = document.querySelector(".tone-test-primary");

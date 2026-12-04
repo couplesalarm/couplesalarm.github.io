@@ -104,3 +104,36 @@ test("home and How It Works accept only the Google Play listing click; beta step
   assert.equal(await status({ path: "/support/", event_type: "beta_play_click" }), 400);
   assert.equal(await status({ path: "/beta/android/", event_type: "beta_optin_click" }), 204);
 });
+
+test("new web events require idempotency and can never manufacture native conversions", async () => {
+  const base = {
+    campaign: "two_store_shorts_20261129", delivery_version: 1,
+    event_token: crypto.randomUUID(), event_day: "2026-12-03", hearing_answer: "sensitive",
+  };
+  for (const event_type of ["tone_check_complete", "play_store_click"]) {
+    let calls = 0;
+    let previousKey;
+    const send = async (url, options) => {
+      assert.match(url, /on_conflict=event_key$/);
+      assert.match(options.headers.Prefer, /resolution=ignore-duplicates/);
+      const payload = JSON.parse(options.body);
+      assert.equal(payload.event_type, event_type);
+      assert.equal(payload.campaign, base.campaign);
+      assert.doesNotMatch(options.body, /hearing_answer|sensitive|event_token|event_day/);
+      if (previousKey) assert.equal(payload.event_key, previousKey);
+      previousKey = payload.event_key;
+      calls++;
+      return { ok: true };
+    };
+    const path = event_type === "tone_check_complete" ? "/compatibility/" : "/download/";
+    for (let repeat = 0; repeat < 2; repeat++) {
+      assert.equal((await handleRequest(request({ ...base, event_type, path }), env, send)).status, 204);
+    }
+    assert.equal((await handleRequest(request({ event_type, path }), env, send)).status, 400);
+    assert.equal((await handleRequest(request({ ...base, event_type, path: "/beta/android/" }), env, send)).status, 400);
+    assert.equal(calls, 2);
+  }
+  for (const event_type of ["app_install", "trial_started", "paid_purchase"]) {
+    assert.equal((await handleRequest(request({ ...base, event_type }), env)).status, 400);
+  }
+});
