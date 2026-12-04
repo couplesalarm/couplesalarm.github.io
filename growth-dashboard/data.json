@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T18:49:54.814Z",
+  "generatedAt": "2026-12-04T23:56:33.733Z",
   "apple": {
     "mode": "automatic",
     "status": "partial",
-    "updatedAt": "2026-12-03T18:48:47.013Z",
+    "updatedAt": "2026-12-04T23:55:28.181Z",
     "startDate": "2026-08-12",
-    "throughDate": "2026-12-02",
-    "requestedThroughDate": "2026-12-02",
+    "throughDate": "2026-12-03",
+    "requestedThroughDate": "2026-12-03",
     "missingDates": [
       "2026-08-15",
       "2026-08-16",
@@ -756,9 +756,15 @@
         "firstTimeDownloads": 0,
         "netPaidUnlocks": 0,
         "estimatedProceedsUsd": 0
+      },
+      {
+        "date": "2026-12-03",
+        "firstTimeDownloads": 1,
+        "netPaidUnlocks": 0,
+        "estimatedProceedsUsd": 0
       }
     ],
-    "firstTimeDownloads": 34,
+    "firstTimeDownloads": 35,
     "netPaidUnlocks": 0,
     "estimatedProceedsUsd": 0,
     "usRatingCount": 3
@@ -792,9 +798,9 @@
         "name": "YouTube",
         "views": 23,
         "mode": "automatic",
-        "updatedAt": "2026-12-03T18:49:53.394Z",
+        "updatedAt": "2026-12-04T23:56:31.980Z",
         "url": "https://www.youtube.com/shorts/cIhu0YqJFW4",
-        "lastAttemptAt": "2026-12-03T18:49:53.394Z",
+        "lastAttemptAt": "2026-12-04T23:56:31.980Z",
         "status": "ok"
       }
     ]
@@ -802,7 +808,7 @@
   "website": {
     "schemaVersion": 1,
     "timezone": "UTC",
-    "generatedAt": "2026-12-03T18:49:52.821Z",
+    "generatedAt": "2026-12-04T23:56:31.452Z",
     "firstRecordedAt": "2026-10-10T05:14:53.728Z",
     "daily": [
       {
@@ -1239,10 +1245,18 @@
       },
       {
         "date": "2026-12-03",
-        "partial": true,
-        "visitors": 22,
+        "partial": false,
+        "visitors": 42,
         "visitorsWhoClicked": 0,
-        "pageViews": 24,
+        "pageViews": 46,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-04",
+        "partial": true,
+        "visitors": 49,
+        "visitorsWhoClicked": 0,
+        "pageViews": 54,
         "appStoreClicks": 0
       }
     ],
@@ -2150,16 +2164,16 @@
           "date": "2026-12-03",
           "campaign": "unattributed",
           "deviceClass": "apple_mobile",
-          "pageViews": 17,
-          "appStoreVisible": 15,
-          "foreground10s": 4
+          "pageViews": 34,
+          "appStoreVisible": 26,
+          "foreground10s": 5
         },
         {
           "date": "2026-12-03",
           "campaign": "unattributed",
           "deviceClass": "desktop",
-          "pageViews": 6,
-          "appStoreVisible": 6,
+          "pageViews": 11,
+          "appStoreVisible": 7,
           "foreground10s": 1
         },
         {
@@ -2168,6 +2182,70 @@
           "deviceClass": "unknown",
           "pageViews": 1,
           "appStoreVisible": 0,
+          "foreground10s": 0
+        },
+        {
+          "date": "2026-12-04",
+          "campaign": "two_store_shorts_20261129",
+          "deviceClass": "android",
+          "pageViews": 0,
+          "appStoreVisible": 1,
+          "foreground10s": 0
+        },
+        {
+          "date": "2026-12-04",
+          "campaign": "two_store_shorts_20261129",
+          "deviceClass": "apple_mobile",
+          "pageViews": 32,
+          "appStoreVisible": 29,
+          "foreground10s": 8
+        },
+        {
+          "date": "2026-12-04",
+          "campaign": "two_store_shorts_20261129",
+          "deviceClass": "desktop",
+          "pageViews": 9,
+          "appStoreVisible": 8,
+          "foreground10s": 2
+        },
+        {
+          "date": "2026-12-04",
+          "campaign": "two_store_shorts_20261129",
+          "deviceClass": "unknown",
+          "pageViews": 2,
+          "appStoreVisible": 1,
+          "foreground10s": 0
+        },
+        {
+          "date": "2026-12-04",
+          "campaign": "unattributed",
+          "deviceClass": "android",
+          "pageViews": 1,
+          "appStoreVisible": 1,
+          "foreground10s": 1
+        },
+        {
+          "date": "2026-12-04",
+          "campaign": "unattributed",
+          "deviceClass": "apple_mobile",
+          "pageViews": 1,
+          "appStoreVisible": 0,
+          "foreground10s": 0
+        },
+        {
+          "date": "2026-12-04",
+          "campaign": "unattributed",
+          "deviceClass": "desktop",
+          "pageViews": 5,
+          "appStoreVisible": 4,
+          "foreground10s": 2
+        },
+        {
+          "date": "2026-12-04",
+          "campaign": "unattributed",
+          "deviceClass": "unknown",
+          "pageViews": 4,
+          "appStoreVisible": 2,
           "foreground10s": 0
         }
       ]
@@ -3220,12 +3298,36 @@
       {
         "date": "2026-12-03",
         "label": "/",
-        "pageViews": 23,
+        "pageViews": 45,
         "appStoreClicks": 0
       },
       {
         "date": "2026-12-03",
         "label": "/privacy/",
+        "pageViews": 1,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-04",
+        "label": "/",
+        "pageViews": 50,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-04",
+        "label": "/download/",
+        "pageViews": 1,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-04",
+        "label": "/privacy/",
+        "pageViews": 2,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-04",
+        "label": "Other page",
         "pageViews": 1,
         "appStoreClicks": 0
       }
@@ -3864,7 +3966,19 @@
       {
         "date": "2026-12-03",
         "label": "unattributed",
-        "pageViews": 24,
+        "pageViews": 46,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-04",
+        "label": "two_store_shorts_20261129",
+        "pageViews": 43,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-04",
+        "label": "unattributed",
+        "pageViews": 11,
         "appStoreClicks": 0
       }
     ],
@@ -4602,7 +4716,7 @@
       {
         "date": "2026-12-03",
         "label": "Direct / unknown",
-        "pageViews": 22
+        "pageViews": 43
       },
       {
         "date": "2026-12-03",
@@ -4612,7 +4726,22 @@
       {
         "date": "2026-12-03",
         "label": "YouTube",
+        "pageViews": 2
+      },
+      {
+        "date": "2026-12-04",
+        "label": "Direct / unknown",
+        "pageViews": 49
+      },
+      {
+        "date": "2026-12-04",
+        "label": "Instagram",
         "pageViews": 1
+      },
+      {
+        "date": "2026-12-04",
+        "label": "YouTube",
+        "pageViews": 4
       }
     ],
     "excluded": [
@@ -4729,6 +4858,12 @@
         "label": "tracking_qa",
         "pageViews": 15,
         "appStoreClicks": 1
+      },
+      {
+        "date": "2026-12-04",
+        "label": "tracking_qa",
+        "pageViews": 3,
+        "appStoreClicks": 2
       }
     ],
     "betaAndroid": {
