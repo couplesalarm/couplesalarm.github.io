@@ -64,6 +64,8 @@ function preview({ pendingResume = false, failResume = false, unsupported = fals
   };
   const document = new Element();
   Object.defineProperty(document, "activeElement", { get: () => focused });
+  const completionEvents = [];
+  document.dispatchEvent = event => completionEvents.push(event);
   document.hidden = false;
   document.querySelector = el;
   document.querySelectorAll = (selector) => {
@@ -103,6 +105,7 @@ function preview({ pendingResume = false, failResume = false, unsupported = fals
   }
   const window = new Element();
   Object.assign(window, {
+    Event,
     AudioContext: unsupported ? undefined : AudioContext,
     scrollTo() {},
     matchMedia: () => ({ matches: false, addEventListener() {} }),
@@ -120,7 +123,7 @@ function preview({ pendingResume = false, failResume = false, unsupported = fals
   });
   const flush = async () => { await Promise.resolve(); await Promise.resolve(); };
   return {
-    el, voices, gains, steps, controller,
+    el, voices, gains, steps, controller, completionEvents,
     get context() { return context; },
     get focused() { return focused; },
     get screen() { return screens.find((screen) => !screen.hidden).dataset.screen; },
@@ -451,4 +454,23 @@ test("dismissing before the browser starts audio leaves a silent fresh start", a
   assert.equal(p.voices.length, 0);
   assert.equal(p.el("[data-audio-status]").textContent, "");
   assert.equal(p.el("[data-start-tone]").textContent, "Start");
+});
+
+test("reports the completion of both turns without results, once per test", async () => {
+  const p = preview();
+  await start(p); await unheard(p);
+  assert.equal(p.completionEvents.length, 0);
+  await next(p); await unheard(p);
+  assert.equal(p.screen, "result");
+  assert.deepEqual(p.completionEvents.map(event => [event.type, event.detail]), [
+    ["couplesalarm:tone-check-complete", undefined],
+  ]);
+  await p.click('[data-redo-turn="0"]');
+  await p.click("[data-cancel-redo]");
+  await p.click('[data-redo-turn="0"]');
+  await start(p); p.advance(6); await heard(p);
+  assert.equal(p.completionEvents.length, 1);
+  p.controller.restart();
+  await start(p); await unheard(p); await next(p); await unheard(p);
+  assert.equal(p.completionEvents.length, 2);
 });

@@ -10,6 +10,7 @@ export const campaignLabels = {
   paid_ig_snooze_asian_v15: "Instagram · Snooze War · Asian V15",
   paid_ig_snooze_white_v15: "Instagram · Snooze War · Older White V15",
   paid_ig_snooze_black_v15: "Instagram · Snooze War · Black V15",
+  two_store_shorts_20261129: "YouTube Shorts ad (iPhone + Android)",
   paid_youtube_iphone: "YouTube ad", paid_tiktok_iphone: "TikTok ad",
 };
 export const snoozeCreatives = [

@@ -21,6 +21,7 @@ export function mountSoundTest(root, { scrollContainer = root.ownerDocument.defa
 
   let turn = 0;
   let responses = [undefined, undefined];
+  let completionRecorded = false;
   let audioContext;
   const activeVoices = new Set();
   let toneRun = 0;
@@ -436,6 +437,11 @@ export function mountSoundTest(root, { scrollContainer = root.ownerDocument.defa
     }
     setProgress(2);
     showScreen("result");
+    if (!completionRecorded) {
+      completionRecorded = true;
+      // Report only that both turns ended, including when there is no match.
+      document.dispatchEvent(new window.Event("couplesalarm:tone-check-complete"));
+    }
   };
 
   root.querySelector("[data-start-tone]").addEventListener("click", startTone);
@@ -500,6 +506,7 @@ export function mountSoundTest(root, { scrollContainer = root.ownerDocument.defa
     stopTone();
     turn = 0;
     responses = [undefined, undefined];
+    completionRecorded = false;
     prepareTurn();
     showScreen("listen");
   };

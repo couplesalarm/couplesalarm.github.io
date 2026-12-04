@@ -540,3 +540,72 @@ recorder ignores the new idempotency protocol for page views/clicks and could
 inflate counts. There is no need to drop columns, remove history or backfill rows.
 Keep the verified current-main recorder source (including later guide routes)
 with the release evidence; never roll back to the morning's earlier allowlist.
+
+## Google Ads Shorts and the two-store funnel
+
+The Shorts final URL suffix uses the exact YouTube / paid video /
+`two_store_shorts_20261129` UTM tuple. The website carries only that fixed
+campaign label. Apple receives it as the App Store campaign token. The Google
+Play listing receives the equivalent UTM referrer. Google Ads click IDs and
+arbitrary URL parameters are excluded from both handoffs and from Supabase.
+
+The service-role-only `couples_alarm_website_funnel(start, end)` reports daily
+UTC counts for page views, App Store clicks, public Google Play clicks and web
+tone checks completed. The query accepts a half-open timestamp range. It excludes
+QA and the retired Android beta page, and includes older public Google Play
+clicks under their existing event type. Browser retries reuse the same event
+key. A completed web tone check means both partners finished their turns and
+the result screen opened. Re-taking a turn updates that result. Starting over
+and finishing both turns counts as a new check. The event contains no answers,
+frequencies, names, result category, successful-match flag or alarm settings.
+
+| Outcome | Authoritative source |
+| --- | --- |
+| Website visit | Supabase page view, or its existing approximate daily visitor count |
+| App Store and Google Play clicks | Separate outbound events in Supabase |
+| Store arrivals and installs | App Store Connect campaign product page views and first-time downloads; Play Console listing traffic and new user acquisitions |
+| Web tone check | Supabase completion event |
+| Free trial activation | First durable start of the one-month entitlement after native setup on each platform; local only in the current apps |
+| Paid purchase | Apple Sales and Trends and Play paid order or financial reports; keep refunds, sandbox transactions and restores distinct |
+
+Apple campaign metrics may be withheld at low volume. Google Play listing
+clicks and acquisitions have different definitions. Keep the same report
+window and acquisition cohort when calculating rates. A first open is
+separate from a store install. Never upload a site visit, store click or web
+tone check as an install, trial or purchase.
+
+### Release and Google Ads verification
+
+1. Run `node --test tests/*.test.mjs` and replay
+   `tests/sql/shorts-website-acquisition.sql` against an isolated local Postgres
+   cluster. Apply the additive migration first and deploy both the
+   `record-page-view` and `get-growth-metrics` functions before publishing
+   the website. Use `ct=tracking_qa` for a controlled live readback. Check each
+   event type and its exclusion from the report.
+2. Android Google Ads attribution should use the existing Play developer
+   account's native Google Play actions for downloads and paid in-app
+   purchases, if the link is approved. Use one reporting action for each
+   outcome and do not import a separate SDK event for the same purchase.
+   Verify the product identity, action status and source before use. Keep the
+   new actions Secondary and out of custom campaign goals while validating.
+3. Use Apple campaign reports for iPhone measurement without a new SDK.
+   Confirm the exact campaign token and use Apple's definitions and privacy
+   thresholds. Google Ads attribution for iPhone requires a separate supported
+   app integration and privacy review. Never recreate individual click
+   histories from aggregate Apple figures.
+4. Verify advertising actions against the source and Google Ads diagnostics;
+   distinguish that an action is configured from an attributed event received.
+   For website Ads events, a future implementation must use separate Secondary
+   actions, explicit opt-in before loading the Google tag, and an independent
+   per-event transaction ID reused on retry. Keep the first-party recorder
+   independent. Do not enable ad personalization or enhanced conversions for
+   this funnel. The Google tag needs consent and disclosure changes before
+   deployment. Use an isolated test property and Tag Assistant to check allowed
+   and denied paths. Keep campaign bidding as-is until paid outcomes are
+   verified.
+5. Native activation measurement would require an explicit change to the
+   apps' published privacy disclosures. If approved, send only opt-in milestone
+   events from the first committed trial start, with no hearing data or device
+   IDs. A restore, relaunch, repeated setup, debug entitlement, or sandbox
+   purchase does not start a new reportable trial. Verify eligible and
+   ineligible transitions on each platform before connecting an Ads action.

@@ -1,0 +1,115 @@
+// Run with PLAYWRIGHT_MODULE pointing at the installed Playwright module.
+// Every request is intercepted. This test sends no events to production.
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { extname } from "node:path";
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
+
+const campaign = "two_store_shorts_20261129";
+const query = `utm_source=youtube&utm_medium=paid_video&utm_campaign=${campaign}`;
+const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
+const browser = await chromium.launch();
+try {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const events = [];
+  const errors = [];
+  await context.route("**/*", async route => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith("/record-page-view")) {
+      if (route.request().method() === "POST") events.push(route.request().postDataJSON());
+      await route.fulfill({ status: 204, headers: {
+        "Access-Control-Allow-Origin": "https://couplesalarm.com",
+        "Access-Control-Allow-Headers": "apikey,content-type",
+        "Access-Control-Allow-Methods": "POST,OPTIONS",
+      } });
+      return;
+    }
+    if (url.hostname !== "couplesalarm.com") {
+      await route.fulfill({ body: "External listing request intercepted", contentType: "text/plain" });
+      return;
+    }
+    const path = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
+    try {
+      await route.fulfill({
+        body: await readFile(new URL("../.." + path, import.meta.url)),
+        contentType: mime[extname(path)] || "application/octet-stream",
+      });
+    } catch { await route.fulfill({ status: 404 }); }
+  });
+
+  // Run the real tone-check DOM/controller with deterministic audio start and
+  // timing. No speakers are used and no actual hearing data enters the test.
+  await context.addInitScript(() => {
+    const parameter = () => ({
+      setValueAtTime() {}, exponentialRampToValueAtTime() {},
+      cancelScheduledValues() {}, linearRampToValueAtTime() {},
+    });
+    window.AudioContext = class extends EventTarget {
+      state = "suspended";
+      destination = {};
+      get currentTime() { return performance.now() / 1000; }
+      async resume() { this.state = "running"; }
+      async close() { this.state = "closed"; }
+      createGain() { return { gain: parameter(), connect() {}, disconnect() {} }; }
+      createOscillator() {
+        return { frequency: parameter(), connect() {}, disconnect() {}, start() {}, stop() {} };
+      }
+    };
+  });
+
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto(`https://couplesalarm.com/?${query}&gclid=never-forward-this`);
+  const appStore = page.locator('a[href*="apps.apple.com"][href*="id6792771975"]').first();
+  const playStore = page.locator('a[href*="play.google.com/store/apps/details"]').first();
+  await page.waitForFunction(campaign =>
+    document.querySelector('a[href*="apps.apple.com"][href*="id6792771975"]')?.href.includes("ct=" + campaign), campaign);
+  const appleURL = new URL(await appStore.getAttribute("href"));
+  const playURL = new URL(await playStore.getAttribute("href"));
+  assert.equal(appleURL.searchParams.get("ct"), campaign);
+  assert.equal(playURL.searchParams.get("referrer"), query);
+  assert.equal(playURL.searchParams.has("gclid"), false);
+
+  // Route both clicks through the real anchors. Block only their default
+  // external navigation so the same document can run the rest of the test.
+  await page.evaluate(() => document.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (link && link.hostname !== location.hostname) event.preventDefault();
+  }));
+  await appStore.click();
+  await playStore.click();
+
+  await page.locator(".tone-test-primary").click();
+  const modal = page.locator(".sound-test-dialog");
+  await modal.locator("[data-start-tone]").click();
+  await modal.locator("[data-heard]").press("Enter");
+  await modal.locator("[data-next-turn]").click();
+  await modal.locator("[data-heard]").press("Enter");
+  await modal.locator('[data-screen="result"]').waitFor({ state: "visible" });
+  await modal.getByRole("button", { name: "Redo turn for Partner One", exact: true }).click();
+  await modal.locator("[data-cancel-redo]").click();
+  await modal.locator('[data-screen="result"]').waitFor({ state: "visible" });
+
+  await page.goto(`https://couplesalarm.com/compatibility/?ct=${campaign}`);
+  await page.locator("[data-start-tone]").click();
+  await page.locator("[data-heard]").press("Enter");
+  await page.locator("[data-next-turn]").click();
+  const completion = page.waitForResponse(response => response.status() === 204 &&
+    response.request().postData()?.includes('"tone_check_complete"'));
+  await page.locator("[data-heard]").press("Enter");
+  await completion;
+
+  const stages = events.filter(event => ["page_view", "app_store_click", "play_store_click", "tone_check_complete"].includes(event.event_type));
+  assert.deepEqual(stages.map(event => [event.path, event.event_type]), [
+    ["/", "page_view"], ["/", "app_store_click"], ["/", "play_store_click"], ["/", "tone_check_complete"],
+    ["/compatibility/", "page_view"], ["/compatibility/", "tone_check_complete"],
+  ]);
+  assert.ok(stages.every(event => event.campaign === campaign && event.delivery_version === 1));
+  assert.equal(new Set(stages.map(event => event.event_token)).size, stages.length);
+  assert.doesNotMatch(JSON.stringify(stages), /never-forward-this|gclid|frequency|listening|answer|result/);
+  assert.deepEqual(errors, []);
+  console.log("PASS: both store handoffs, homepage and standalone tone checks, and no duplicate when returning from a retake.");
+} finally {
+  await browser.close();
+}
