@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T02:37:40.740Z",
+  "generatedAt": "2026-12-10T06:53:33.713Z",
   "apple": {
     "mode": "automatic",
-    "status": "error",
-    "updatedAt": "2026-12-08T05:40:38.340Z",
+    "status": "partial",
+    "updatedAt": "2026-12-10T06:52:25.463Z",
     "startDate": "2026-08-12",
     "throughDate": "2026-12-06",
-    "requestedThroughDate": "2026-12-07",
+    "requestedThroughDate": "2026-12-09",
     "missingDates": [
       "2026-08-15",
       "2026-08-16",
@@ -78,7 +78,9 @@
       "2026-11-28",
       "2026-11-30",
       "2026-12-04",
-      "2026-12-07"
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09"
     ],
     "daily": [
       {
@@ -788,13 +790,24 @@
         "firstTimeDownloads": null,
         "netPaidUnlocks": null,
         "estimatedProceedsUsd": null
+      },
+      {
+        "date": "2026-12-08",
+        "firstTimeDownloads": null,
+        "netPaidUnlocks": null,
+        "estimatedProceedsUsd": null
+      },
+      {
+        "date": "2026-12-09",
+        "firstTimeDownloads": null,
+        "netPaidUnlocks": null,
+        "estimatedProceedsUsd": null
       }
     ],
     "firstTimeDownloads": 36,
     "netPaidUnlocks": 0,
     "estimatedProceedsUsd": 0,
-    "usRatingCount": 3,
-    "lastAttemptAt": "2026-12-09T02:37:31.063Z"
+    "usRatingCount": 3
   },
   "social": {
     "mode": "mixed",
@@ -825,9 +838,9 @@
         "name": "YouTube",
         "views": 23,
         "mode": "automatic",
-        "updatedAt": "2026-12-09T02:37:39.542Z",
+        "updatedAt": "2026-12-10T06:53:32.486Z",
         "url": "https://www.youtube.com/shorts/cIhu0YqJFW4",
-        "lastAttemptAt": "2026-12-09T02:37:39.542Z",
+        "lastAttemptAt": "2026-12-10T06:53:32.486Z",
         "status": "ok"
       }
     ]
@@ -835,7 +848,7 @@
   "website": {
     "schemaVersion": 1,
     "timezone": "UTC",
-    "generatedAt": "2026-12-09T02:37:39.127Z",
+    "generatedAt": "2026-12-10T06:53:32.083Z",
     "firstRecordedAt": "2026-10-10T05:14:53.728Z",
     "daily": [
       {
@@ -1320,6 +1333,14 @@
       },
       {
         "date": "2026-12-09",
+        "partial": false,
+        "visitors": 12,
+        "visitorsWhoClicked": 1,
+        "pageViews": 14,
+        "appStoreClicks": 1
+      },
+      {
+        "date": "2026-12-10",
         "partial": true,
         "visitors": 1,
         "visitorsWhoClicked": 0,
@@ -2478,10 +2499,42 @@
         {
           "date": "2026-12-09",
           "campaign": "unattributed",
-          "deviceClass": "desktop",
+          "deviceClass": "android",
+          "pageViews": 2,
+          "appStoreVisible": 2,
+          "foreground10s": 1
+        },
+        {
+          "date": "2026-12-09",
+          "campaign": "unattributed",
+          "deviceClass": "apple_mobile",
           "pageViews": 1,
           "appStoreVisible": 1,
-          "foreground10s": 1
+          "foreground10s": 0
+        },
+        {
+          "date": "2026-12-09",
+          "campaign": "unattributed",
+          "deviceClass": "desktop",
+          "pageViews": 6,
+          "appStoreVisible": 5,
+          "foreground10s": 2
+        },
+        {
+          "date": "2026-12-09",
+          "campaign": "unattributed",
+          "deviceClass": "unknown",
+          "pageViews": 5,
+          "appStoreVisible": 7,
+          "foreground10s": 0
+        },
+        {
+          "date": "2026-12-10",
+          "campaign": "unattributed",
+          "deviceClass": "unknown",
+          "pageViews": 1,
+          "appStoreVisible": 0,
+          "foreground10s": 0
         }
       ]
     },
@@ -3683,6 +3736,30 @@
       {
         "date": "2026-12-09",
         "label": "/",
+        "pageViews": 11,
+        "appStoreClicks": 1
+      },
+      {
+        "date": "2026-12-09",
+        "label": "/best-alarm-apps-for-couples/",
+        "pageViews": 1,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-09",
+        "label": "/download/",
+        "pageViews": 1,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-09",
+        "label": "/privacy/",
+        "pageViews": 1,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-10",
+        "label": "/privacy/",
         "pageViews": 1,
         "appStoreClicks": 0
       }
@@ -4374,6 +4451,18 @@
       },
       {
         "date": "2026-12-09",
+        "label": "owned_website",
+        "pageViews": 0,
+        "appStoreClicks": 1
+      },
+      {
+        "date": "2026-12-09",
+        "label": "unattributed",
+        "pageViews": 14,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-10",
         "label": "unattributed",
         "pageViews": 1,
         "appStoreClicks": 0
@@ -5207,6 +5296,31 @@
       },
       {
         "date": "2026-12-09",
+        "label": "Direct / unknown",
+        "pageViews": 9
+      },
+      {
+        "date": "2026-12-09",
+        "label": "Google",
+        "pageViews": 2
+      },
+      {
+        "date": "2026-12-09",
+        "label": "Other referring websites",
+        "pageViews": 1
+      },
+      {
+        "date": "2026-12-09",
+        "label": "X",
+        "pageViews": 1
+      },
+      {
+        "date": "2026-12-09",
+        "label": "YouTube",
+        "pageViews": 1
+      },
+      {
+        "date": "2026-12-10",
         "label": "Direct / unknown",
         "pageViews": 1
       }
