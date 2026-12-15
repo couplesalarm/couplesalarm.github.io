@@ -93,3 +93,17 @@ test("keeps privacy section links valid", () => {
   assert.match(privacy, /id="on-your-iphone"/); // Preserve existing external anchors.
   assert.match(privacy, /href="mailto:couplesalarm.support@gmail.com">couplesalarm.support@<wbr>gmail.com/);
 });
+
+test("explains both iPhone history windows, voluntary sharing and local clearing", () => {
+  for (const html of [privacy, support]) {
+    assert.match(html, /seven days/);
+    assert.match(html, /up to 30 days/);
+    assert.match(html, /How did your alarm sound\?/);
+  }
+  assert.match(privacy, /80 detailed events/);
+  assert.match(privacy, /240 alarm events, 60 app audio events and 120 optional feedback entries/);
+  assert.match(privacy, /Clear diagnostic history<\/strong> to remove both histories, your feedback and any damaged copy/);
+  assert.match(privacy, /Nothing is sent automatically/);
+  assert.match(support, /Test this alarm sound/);
+  assert.match(support, /without answering/);
+});
