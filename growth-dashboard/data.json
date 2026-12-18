@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T21:15:41.188Z",
+  "generatedAt": "2026-12-18T21:10:34.345Z",
   "apple": {
     "mode": "automatic",
     "status": "partial",
-    "updatedAt": "2026-12-17T21:14:20.135Z",
+    "updatedAt": "2026-12-18T21:09:11.099Z",
     "startDate": "2026-08-12",
     "throughDate": "2026-12-16",
-    "requestedThroughDate": "2026-12-16",
+    "requestedThroughDate": "2026-12-17",
     "missingDates": [
       "2026-08-15",
       "2026-08-16",
@@ -85,7 +85,8 @@
       "2026-12-11",
       "2026-12-12",
       "2026-12-13",
-      "2026-12-15"
+      "2026-12-15",
+      "2026-12-17"
     ],
     "daily": [
       {
@@ -849,6 +850,12 @@
         "firstTimeDownloads": 1,
         "netPaidUnlocks": 0,
         "estimatedProceedsUsd": 0
+      },
+      {
+        "date": "2026-12-17",
+        "firstTimeDownloads": null,
+        "netPaidUnlocks": null,
+        "estimatedProceedsUsd": null
       }
     ],
     "firstTimeDownloads": 37,
@@ -885,9 +892,9 @@
         "name": "YouTube",
         "views": 23,
         "mode": "automatic",
-        "updatedAt": "2026-12-17T21:15:40.084Z",
+        "updatedAt": "2026-12-18T21:10:33.364Z",
         "url": "https://www.youtube.com/shorts/cIhu0YqJFW4",
-        "lastAttemptAt": "2026-12-17T21:15:40.084Z",
+        "lastAttemptAt": "2026-12-18T21:10:33.364Z",
         "status": "ok"
       }
     ]
@@ -895,7 +902,7 @@
   "website": {
     "schemaVersion": 1,
     "timezone": "UTC",
-    "generatedAt": "2026-12-17T21:15:39.632Z",
+    "generatedAt": "2026-12-18T21:10:32.963Z",
     "firstRecordedAt": "2026-10-10T05:14:53.728Z",
     "daily": [
       {
@@ -1444,10 +1451,18 @@
       },
       {
         "date": "2026-12-17",
-        "partial": true,
-        "visitors": 12,
+        "partial": false,
+        "visitors": 13,
         "visitorsWhoClicked": 0,
-        "pageViews": 20,
+        "pageViews": 21,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-18",
+        "partial": true,
+        "visitors": 7,
+        "visitorsWhoClicked": 0,
+        "pageViews": 7,
         "appStoreClicks": 0
       }
     ],
@@ -2795,8 +2810,40 @@
           "date": "2026-12-17",
           "campaign": "unattributed",
           "deviceClass": "unknown",
-          "pageViews": 6,
+          "pageViews": 7,
           "appStoreVisible": 1,
+          "foreground10s": 0
+        },
+        {
+          "date": "2026-12-18",
+          "campaign": "paid_tiktok_iphone",
+          "deviceClass": "desktop",
+          "pageViews": 1,
+          "appStoreVisible": 1,
+          "foreground10s": 1
+        },
+        {
+          "date": "2026-12-18",
+          "campaign": "unattributed",
+          "deviceClass": "apple_mobile",
+          "pageViews": 1,
+          "appStoreVisible": 1,
+          "foreground10s": 1
+        },
+        {
+          "date": "2026-12-18",
+          "campaign": "unattributed",
+          "deviceClass": "desktop",
+          "pageViews": 1,
+          "appStoreVisible": 1,
+          "foreground10s": 1
+        },
+        {
+          "date": "2026-12-18",
+          "campaign": "unattributed",
+          "deviceClass": "unknown",
+          "pageViews": 4,
+          "appStoreVisible": 0,
           "foreground10s": 0
         }
       ]
@@ -4209,13 +4256,25 @@
       {
         "date": "2026-12-17",
         "label": "/privacy/",
-        "pageViews": 7,
+        "pageViews": 8,
         "appStoreClicks": 0
       },
       {
         "date": "2026-12-17",
         "label": "/support/",
         "pageViews": 11,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-18",
+        "label": "/",
+        "pageViews": 3,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-18",
+        "label": "/privacy/",
+        "pageViews": 4,
         "appStoreClicks": 0
       }
     ],
@@ -4991,7 +5050,19 @@
       {
         "date": "2026-12-17",
         "label": "unattributed",
-        "pageViews": 20,
+        "pageViews": 21,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-18",
+        "label": "paid_tiktok_iphone",
+        "pageViews": 1,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-18",
+        "label": "unattributed",
+        "pageViews": 6,
         "appStoreClicks": 0
       }
     ],
@@ -5949,7 +6020,17 @@
       {
         "date": "2026-12-17",
         "label": "Direct / unknown",
-        "pageViews": 20
+        "pageViews": 21
+      },
+      {
+        "date": "2026-12-18",
+        "label": "Direct / unknown",
+        "pageViews": 6
+      },
+      {
+        "date": "2026-12-18",
+        "label": "Facebook",
+        "pageViews": 1
       }
     ],
     "excluded": [
