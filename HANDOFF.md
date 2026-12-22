@@ -8,4 +8,4 @@ GitHub Issues is disabled for couplesalarm/couplesalarm.github.io. Codex complet
 
 Local checks passed. The Node suite passed 259 tests with two PostgreSQL integration checks skipped. The three intercepted Chromium browser suites passed. Both badge sets carried the same campaign parameters, and both test entry points used the same dialog. Chromium and WebKit checks across 12 viewport sizes from 320 to 1920 pixels covered badge placement, FAQ expansion and horizontal overflow. At 390 and 1440 pixels, focus returned to the correct opener after closing the dialog. No physical phone or purchase was tested.
 
-The lower section is local and ready for visual review. The earlier release covered only PR #198. Publication and production verification of this follow-up remain pending.
+Brian approved the lower homepage and authorized publication on December 22, 2026. Release through GitHub Pages from main. Verify the live files, reviews, FAQs, both tone test buttons and both sets of store links against this revision.
