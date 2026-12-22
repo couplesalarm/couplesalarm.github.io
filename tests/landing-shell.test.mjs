@@ -96,3 +96,23 @@ test("the waveform is decorative and the preview has a pause control", () => {
   assert.match(html, /class="preview-toggle" type="button" hidden aria-label="Pause preview"/);
   assert.match(videoScript, /prefers-reduced-motion: reduce/);
 });
+
+test("published FAQ data matches the questions and answers visitors can expand", () => {
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = schema["@graph"].find(item => item["@type"] === "FAQPage");
+  const details = [...html.matchAll(/<details>\s*<summary>(.*?)<\/summary>\s*<p>(.*?)<\/p>\s*<\/details>/g)];
+  assert.equal(details.length, 5);
+  assert.deepEqual(details.map(([, question, answer]) => [question, answer]),
+    faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text]));
+});
+
+test("the lower homepage offers the same test and store destinations without scripts", () => {
+  const lower = html.slice(html.indexOf('<div class="home-details">'), html.indexOf("</main>"));
+  assert.match(lower, /class="fit-test" href="compatibility\/"/);
+  assert.match(lower, /href="how-it-works\/"/);
+  const badges = [...html.matchAll(/<div class="app-badges">([\s\S]*?)<\/div>/g)];
+  assert.equal(badges.length, 2);
+  const links = match => [...match[1].matchAll(/href="([^"]+)"/g)].map(link => link[1]);
+  assert.deepEqual(links(badges[1]), links(badges[0]));
+  assert.match(lower, /class="home-faq-list"[\s\S]*class="home-download"[\s\S]*class="app-badges"/);
+});
