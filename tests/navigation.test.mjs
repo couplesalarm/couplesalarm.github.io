@@ -23,15 +23,21 @@ test("keeps beta routes out of public navigation", async () => {
     const labels = [...primary.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(
       ([, label]) => label,
     );
-    const partnershipMenu = ["../index.html", "../support/index.html", "../privacy/index.html"].includes(page);
+    const partnershipMenu = ["../support/index.html", "../privacy/index.html"].includes(page);
     assert.deepEqual(
       labels,
       page === "../index.html"
-        ? ["How it works", "Guides", "Details &amp; pricing", "Support", "Privacy", "Partner with us"]
+        ? ["How it works", "Pricing", "Support"]
         : partnershipMenu
           ? ["Guides", "Support", "Privacy", "Partner with us"]
           : ["Guides", "Support", "Privacy"],
     );
+    if (page === "../index.html") {
+      const bottom = html.match(/<footer class="page-bottom">([\s\S]*?)<\/footer>/)[1];
+      for (const path of ["guides/", "privacy/", "work-with-us/"]) {
+        assert.ok(bottom.includes(`href="${path}"`), `footer retains ${path}`);
+      }
+    }
     assert.doesNotMatch(primary, /beta|testflight|install/i);
     assert.equal(footer, undefined, `${page} avoids duplicate navigation`);
   }

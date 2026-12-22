@@ -39,7 +39,7 @@ class El {
 }
 let doc;
 
-const LINKS = ["How it works", "Guides", "Pricing", "Support", "Privacy", "Partner"];
+const LINKS = ["How it works", "Pricing", "Support"];
 function homepage({ matches = true, room = 331, first = 80 } = {}) {
   doc = new El("document");
   const header = new El("header", () => page.room), brand = new El("brand", 134), hero = new El("hero");
@@ -47,18 +47,19 @@ function homepage({ matches = true, room = 331, first = 80 } = {}) {
   const copy = new El("copy"), actions = new El("actions"), media = new El("media"), badges = new El("badges");
   const links = LINKS.map(name => new El(name));
   nav.append(...links);
-  actions.append(new El("sound test"), badges);
+  const toneTest = new El("sound test");
+  actions.append(toneTest, badges, new El("price"));
+  actions.querySelector = s => s === ".tone-test-primary" ? toneTest : null;
   copy.append(new El("h1"), new El("lede"), actions);
   hero.append(copy, media);
   nav.querySelectorAll = () => links;
   header.querySelector = s => ({ ".brand": brand, nav })[s];
-  hero.querySelector = s => ({ ".hero-actions": actions, ".app-badges": badges })[s];
-  doc.querySelector = s => ({ ".site-header": header, ".hero": hero })[s];
+  doc.querySelector = s => ({ ".site-header": header, ".hero-actions": actions })[s];
   let made = 0;
   doc.createElement = () => new El(["button", "panel"][made++]);
   const phone = new El("media"); phone.matches = matches;
   const win = new El("window"); win.matchMedia = query => { page.query = query; return phone; };
-  const page = { room, header, nav, hero, links, badges, win };
+  const page = { room, header, nav, hero, links, toneTest, win };
   let resized;
   win.ResizeObserver = class { constructor(fn) { resized = fn; } observe() {} };
   vm.runInNewContext(mobileScript, { window: win, document: doc, ResizeObserver: win.ResizeObserver, getComputedStyle: () => ({ columnGap: "8px" }) });
@@ -71,8 +72,8 @@ function homepage({ matches = true, room = 331, first = 80 } = {}) {
 }
 const MORE = [LINKS[0], "button", "panel", ...LINKS.slice(1)];
 const MENU = ["button", "panel", ...LINKS];
-const DESKTOP_HERO = ["copy", "h1", "lede", "actions", "sound test", "badges", "media"];
-const PHONE_HERO = ["copy", "h1", "lede", "actions", "sound test", "media", "badges"];
+const DESKTOP_HERO = ["copy", "h1", "lede", "actions", "sound test", "badges", "price", "media"];
+const PHONE_HERO = ["copy", "h1", "lede", "actions", "badges", "price", "sound test", "media"];
 
 test("phone nav shows How it works plus More when the row fits, otherwise Menu with every link", () => {
   const page = homepage();
@@ -102,7 +103,7 @@ test("disclosure is a labelled button that starts closed and toggles", () => {
 test("Escape returns focus to the button; leaving the nav closes it without trapping focus", () => {
   const page = homepage();
   page.button.fire("click");
-  page.links[3].focus();
+  page.links[1].focus();
   doc.fire("keydown", { key: "Escape" });
   assert.equal(page.expanded(), "false");
   assert.equal(doc.activeElement, page.button);
@@ -110,7 +111,7 @@ test("Escape returns focus to the button; leaving the nav closes it without trap
   doc.fire("keydown", { key: "Escape" });
   assert.equal(doc.activeElement, null, "Escape is inert while closed");
   page.button.fire("click");
-  page.nav.fire("focusout", { relatedTarget: page.links[4] });
+  page.nav.fire("focusout", { relatedTarget: page.links[2] });
   assert.equal(page.expanded(), "true");
   page.nav.fire("focusout", { relatedTarget: page.hero });
   assert.equal(page.expanded(), "false");
@@ -120,13 +121,13 @@ test("Escape returns focus to the button; leaving the nav closes it without trap
   assert.doesNotMatch(mobileScript, /preventDefault|\binert\b/);
 });
 
-test("phone order is headline, explanation, sound test, poster, badges and reverses on wide screens", () => {
+test("phones lead with downloads and price, desktop leads with the test, focus survives resizing", () => {
   const page = homepage();
   assert.deepEqual(page.hero.order, PHONE_HERO);
-  page.badges.focus();
+  page.toneTest.focus();
   page.cross(false);
   assert.deepEqual(page.hero.order, DESKTOP_HERO);
-  assert.equal(doc.activeElement, page.badges);
+  assert.equal(doc.activeElement, page.toneTest);
   assert.deepEqual(page.nav.order, MORE);
   assert.equal(page.panel.hidden, false);
   page.cross(true);
@@ -158,16 +159,20 @@ function videos(matches) {
     play() { this.plays++; this.paused = false; return Promise.resolve(); },
     pause() { this.paused = true; }, load() { this.loads++; },
   });
-  const el = { "#product-preview": media("preview"), "#story-player": media("player"), ".showcase-phone video": media("walkthrough"),
+  const el = { "#product-preview": media("preview"), "#story-player": media("player"),
+    ".walkthrough-open": Object.assign(new El("walkthrough"), { href: "setup.mp4" }),
+    "#video-title": new El("title"), ".preview-toggle": new El("toggle"),
     ".video-open": Object.assign(new El("trigger"), { href: "story.mp4" }), ".video-close": new El("close"),
     ".video-dialog": Object.assign(new El("dialog"), { open: false, showModal() { this.open = true; }, close() { this.open = false; this.fire("close"); } }),
     ".sound-test-dialog": Object.assign(new El("sound"), { open: false }) };
   doc = new El("document"); doc.hidden = false; doc.querySelector = s => el[s];
   const phone = new El("media"); phone.matches = matches;
+  const reduce = new El("reduce"); reduce.matches = false;
   let soundChanged;
-  vm.runInNewContext(videoScript, { window: { matchMedia: () => phone }, document: doc,
+  vm.runInNewContext(videoScript, { window: { matchMedia: q => q.includes("reduced-motion") ? reduce : phone }, document: doc,
     MutationObserver: class { constructor(fn) { soundChanged = fn; } observe() {} } });
-  return { preview: el["#product-preview"], player: el["#story-player"], walkthrough: el[".showcase-phone video"],
+  return { preview: el["#product-preview"], player: el["#story-player"], walkthrough: el[".walkthrough-open"],
+    toggle: el[".preview-toggle"], reduce,
     trigger: el[".video-open"], dialog: el[".video-dialog"], close: el[".video-close"], soundChanged: () => soundChanged(),
     cross: value => { phone.matches = value; phone.fire("change"); } };
 }
@@ -176,7 +181,7 @@ test("phones never autoplay or fetch hero video, including after a dialog closes
   const v = videos(true);
   doc.fire("visibilitychange");
   v.soundChanged();
-  assert.deepEqual([v.preview.plays, v.walkthrough.plays, v.preview.src], [0, 0, undefined]);
+  assert.deepEqual([v.preview.plays, v.preview.src, v.player.src], [0, undefined, undefined]);
   let prevented = false;
   v.trigger.fire("click", { button: 0, preventDefault() { prevented = true; } });
   assert.ok(prevented && v.dialog.open);
@@ -187,36 +192,59 @@ test("phones never autoplay or fetch hero video, including after a dialog closes
   assert.equal(v.preview.plays, 0);
 });
 
-test("wide screens still autoplay both previews, and resizing swaps motion and poster", () => {
+test("only the explainer previews, and pause, reduced motion and phone widths stop it", () => {
   const v = videos(false);
-  assert.deepEqual([v.preview.plays, v.preview.src], [1, "story.mp4"]);
+  assert.deepEqual([v.preview.plays, v.preview.src, v.player.src], [1, "story.mp4", undefined]);
+  v.preview.fire("playing");
+  assert.equal(v.toggle.hidden, false);
+  v.toggle.fire("click");
   v.soundChanged();
-  assert.equal(v.walkthrough.plays, 1);
+  assert.ok(v.preview.paused);
+  v.toggle.fire("click");
+  assert.ok(!v.preview.paused);
+  v.reduce.matches = true;
+  v.reduce.fire("change");
+  assert.ok(v.preview.paused && v.toggle.hidden);
+  assert.equal(v.preview.src, undefined);
+  v.reduce.matches = false;
+  v.reduce.fire("change");
+  assert.ok(!v.preview.paused);
   v.cross(true);
-  assert.ok(v.preview.paused && v.walkthrough.paused);
+  assert.ok(v.preview.paused);
   assert.equal(v.preview.src, undefined);
   v.cross(false);
-  assert.deepEqual([v.preview.src, v.preview.paused, v.walkthrough.paused], ["story.mp4", false, false]);
+  assert.deepEqual([v.preview.src, v.preview.paused], ["story.mp4", false]);
+});
+
+test("the result opens the walkthrough on demand and both links reset the shared player", () => {
+  const v = videos(true);
+  for (const link of [v.walkthrough, v.trigger, v.walkthrough]) {
+    v.player.currentTime = 12;
+    link.fire("click", { button: 0, preventDefault() {} });
+    assert.deepEqual([v.player.src, v.player.currentTime, v.dialog.open], [link.href, 0, true]);
+    v.close.fire("click");
+    assert.equal(doc.activeElement, link);
+  }
 });
 
 test("source keeps the no-JS links, single players and consistent phone breakpoint", () => {
   const nav = html.match(/<nav aria-label="Primary navigation">[\s\S]*?<\/nav>/)[0];
   assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
-    ["how-it-works/", "guides/", "download/#pricing", "support/", "privacy/", "work-with-us/"]);
+    ["how-it-works/", "download/#pricing", "support/"]);
   for (const id of ["product-preview", "story-player", "sound-test-dialog"]) assert.equal(html.split(`id="${id}"`).length, 2);
-  assert.match(html, /<\/section>\s*<script src="assets\/homepage-mobile\.js\?v=[\w-]+"><\/script>\s*<div class="hero-social-bar">/);
-  assert.match(html, /couples-alarm-walkthrough\.mp4" type="video\/mp4" media="not all and \(max-width: 767px\)"/);
+  assert.match(html, /<\/section>\s*<script src="assets\/homepage-mobile\.js\?v=[\w-]+"><\/script>/);
+  assert.match(html, /class="walkthrough-open" href="assets\/couples-alarm-walkthrough\.mp4"/);
   for (const source of [phoneCss, mobileScript, videoScript]) assert.ok(source.includes("(max-width: 767px)"));
 });
 
-test("phone styles keep 44px targets, an uncropped capped poster and no decorative phone", () => {
+test("phones keep 44px targets and show the uncropped demo and real app together", () => {
   assert.match(phoneCss, /\.nav-toggle \{[^}]*min-width: 44px;\s*min-height: 44px/);
-  assert.match(phoneCss, /\.hero-media \{[^}]*width: min\(100%, 11\.5rem, 26svh\)/);
-  assert.match(phoneCss, /\.app-showcase \{ display: none; \}/);
+  assert.match(css, /\.app-badges a \{[^}]*min-height: 44px/);
+  assert.match(css, /\.hero-media \{\s*display: grid;\s*grid-template-columns: minmax\(0, 1.2fr\) minmax\(0, 1fr\)/);
+  assert.doesNotMatch(phoneCss, /\.app-showcase \{ display: none; \}/);
   assert.match(phoneCss, /\.nav-panel\[hidden\] \{ display: none; \}/);
   assert.match(phoneCss, /\.nav-panel \{[^}]*min-width: min\(11rem, 100%\)/);
   assert.match(phoneCss, /\.home-faq-list summary \{ overflow-wrap: anywhere; \}/);
   assert.doesNotMatch(phoneCss, /object-fit: cover|aspect-ratio|max-height|\border:/);
-  // Outside the phone block the disclosure leaves the original row untouched.
-  assert.match(css.slice(0, css.indexOf("/* Phones.")), /\.nav-toggle \{ display: none; \}\s*\.nav-panel \{ display: contents; \}/);
+  assert.match(css, /\.nav-toggle \{ display: none; \}\s*\.nav-panel \{ display: contents; \}/);
 });

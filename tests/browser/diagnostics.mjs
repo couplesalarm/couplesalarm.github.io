@@ -46,9 +46,14 @@ try{
  await b.page.waitForTimeout(300);assert.equal(counts(b.rows,'app_store_click'),1);assert.ok(b.rows.every(r=>r.campaign==='tracking_qa'));
  assert.deepEqual(b.errors,[]);await b.context.close();
  const hidden=await setup();
- await hidden.page.addInitScript(()=>{const style=document.createElement('style');style.textContent='a[href*="apps.apple.com"] {visibility:hidden !important}';document.addEventListener('DOMContentLoaded',()=>document.head.append(style),{once:true});});
+ // The deferred recorder can see the badge before DOMContentLoaded. Hide it from first paint.
+ await hidden.page.route('https://couplesalarm.com/?ct=tracking_qa', async route => {
+   const html = await readFile(path.join(root, 'index.html'), 'utf8');
+   const style = '<style id="hide-store">a[href*="apps.apple.com"] {visibility:hidden !important}</style>';
+   await route.fulfill({contentType:'text/html', body:html.replace('</head>', style + '</head>')});
+ });
  await hidden.page.goto('https://couplesalarm.com/?ct=tracking_qa');await hidden.page.waitForTimeout(1200);assert.equal(counts(hidden.rows,'app_store_visible'),0);
- await hidden.page.evaluate(()=>{document.querySelectorAll('style').forEach(s=>{if(s.textContent.includes('visibility:hidden !important'))s.remove()});});
+ await hidden.page.evaluate(() => document.querySelector('#hide-store').remove());
  await hidden.page.waitForTimeout(600);assert.equal(counts(hidden.rows,'app_store_visible'),1);await hidden.context.close();
  const dnt=await setup();await dnt.page.addInitScript(()=>Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'}));
  await dnt.page.goto('https://couplesalarm.com/?ct=tracking_qa');await dnt.page.waitForTimeout(1200);assert.equal(dnt.rows.length,0);await dnt.context.close();
