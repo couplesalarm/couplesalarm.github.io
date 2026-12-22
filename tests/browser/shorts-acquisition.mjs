@@ -94,8 +94,23 @@ try {
   await appStore.click();
   await playStore.click();
 
-  await page.locator(".tone-test-primary").click();
+  const closing = page.locator(".home-download");
+  const appleEnd = closing.locator(".app-store-link");
+  const playEnd = closing.locator(".google-play-link");
+  assert.equal(await appleEnd.getAttribute("href"), appleURL.href);
+  assert.equal(await playEnd.getAttribute("href"), playURL.href);
+  await appleEnd.click();
+  await playEnd.click();
+
   const modal = page.locator(".sound-test-dialog");
+  const fitTest = page.locator(".fit-test");
+  await fitTest.click();
+  await modal.locator("[data-start-tone]").waitFor();
+  await page.keyboard.press("Escape");
+  await modal.waitFor({state: "hidden"});
+  assert.ok(await fitTest.evaluate(link => link === document.activeElement));
+
+  await page.locator(".tone-test-primary").click();
   await modal.locator("[data-start-tone]").click();
   await modal.locator("[data-heard]").press("Enter");
   await modal.locator("[data-next-turn]").click();
@@ -116,7 +131,8 @@ try {
 
   const stages = events.filter(event => ["page_view", "app_store_click", "play_store_click", "tone_check_complete"].includes(event.event_type));
   assert.deepEqual(stages.map(event => [event.path, event.event_type]), [
-    ["/", "page_view"], ["/", "app_store_click"], ["/", "play_store_click"], ["/", "tone_check_complete"],
+    ["/", "page_view"], ["/", "app_store_click"], ["/", "play_store_click"],
+    ["/", "app_store_click"], ["/", "play_store_click"], ["/", "tone_check_complete"],
     ["/compatibility/", "page_view"], ["/compatibility/", "tone_check_complete"],
   ]);
   assert.ok(stages.every(event => event.campaign === campaign && event.delivery_version === 1));

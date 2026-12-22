@@ -62,9 +62,9 @@ test("tells former beta links that Android is public and sends them to Google Pl
 test("sends every public page straight to the public Google Play listing", () => {
   assert.doesNotMatch(`${download}\n${beta}`, /not open yet|when the closed release is available/);
   const playLinks = (html) => [...html.matchAll(/href="(https:\/\/play\.google\.com\/[^"]*)"/g)].map(([, href]) => href);
-  assert.deepEqual(playLinks(home), ["https://play.google.com/store/apps/details?id=com.couplesalarm.android"]);
+  assert.equal(playLinks(home).length, 2, "opening and closing download actions");
   assert.ok(playLinks(download).length > 0);
-  for (const href of [...playLinks(download), ...playLinks(beta)]) {
+  for (const href of [...playLinks(home), ...playLinks(download), ...playLinks(beta)]) {
     assert.equal(href, "https://play.google.com/store/apps/details?id=com.couplesalarm.android");
   }
   assert.deepEqual(playLinks(support), []);

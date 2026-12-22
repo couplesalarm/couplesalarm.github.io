@@ -1,7 +1,8 @@
 import { mountSoundTest } from "../compatibility/compatibility.js?v=20261203-measurement";
 import { dismissOnBackdrop } from "./dialog-backdrop.js?v=20261125";
 
-const trigger = document.querySelector(".tone-test-primary");
+const triggers = document.querySelectorAll(".tone-test-primary, .fit-test");
+let opener;
 const dialog = document.querySelector(".sound-test-dialog");
 const story = document.querySelector(".video-dialog");
 const scrollContainer = dialog.querySelector(".sound-test-scroll");
@@ -36,7 +37,7 @@ function ensureStyles() {
   return stylesLoaded;
 }
 
-async function loadTest() {
+async function loadTest(trigger) {
   loading.hidden = false;
   fallback.hidden = true;
   try {
@@ -73,19 +74,22 @@ function closeTest() {
 }
 
 if (typeof dialog.showModal === "function") {
-  trigger.setAttribute("aria-haspopup", "dialog");
-  trigger.setAttribute("aria-controls", dialog.id);
-  trigger.addEventListener("click", event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (dialog.open || story.open) return;
-    dialog.showModal();
-    if (test) {
-      test.restart();
-    } else {
-      load ??= loadTest();
-    }
-  });
+  for (const trigger of triggers) {
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.setAttribute("aria-controls", dialog.id);
+    trigger.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (dialog.open || story.open) return;
+      opener = trigger;
+      dialog.showModal();
+      if (test) {
+        test.restart();
+      } else {
+        load ??= loadTest(trigger);
+      }
+    });
+  }
 
   dialog.querySelector(".sound-test-close").addEventListener("click", closeTest);
   dismissOnBackdrop(dialog, closeTest);
@@ -96,6 +100,6 @@ if (typeof dialog.showModal === "function") {
   dialog.addEventListener("close", () => {
     if (dialog.open) return;
     test?.pause();
-    trigger.focus({ preventScroll: true });
+    opener?.focus({ preventScroll: true });
   });
 }
