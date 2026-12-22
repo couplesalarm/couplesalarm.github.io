@@ -1,9 +1,11 @@
 # Couples Alarm homepage · December 22, 2026
 
-Brian owns the product decision. Codex implemented the local redesign in the couplesalarm/couplesalarm.github.io primary checkout, branch codex/modernize-homepage, revision 334d4d5bc20a based on cbe8501. GitHub Issues is disabled for this site, so this file tracks the work.
+Brian owns the product decision. The opening section shipped in [PR #198](https://github.com/couplesalarm/couplesalarm.github.io/pull/198) at 1937730. GitHub Pages deployment 8766513269 succeeded. The production files matched the approved tree. Both videos played, the tone test opened, and QA visits reached both store listings.
 
-Keep the original explainer and interactive test. Show the real result immediately on desktop and mobile, make the price and both store actions visible before scrolling on small phones, and retain the full walkthrough on demand. The example image comes from 00:21 of the existing app walkthrough. Only the desktop explainer previews automatically, with a pause button and reduced-motion support.
+## Lower homepage
 
-Local verification passed. The Node suite passed 257 tests with two PostgreSQL integration checks skipped. All three intercepted Chromium browser suites passed, including store attribution, hidden and visible badges, and simulated tone completion. Local Chromium and WebKit checks covered 12 viewport sizes from 320 to 1920 pixels, the mobile menu, dialogs and playback controls. Chromium playback advanced for both clips. For the desktop and phone views see the local review in the development conversation. No physical device, paid purchase, live metrics or production verification was performed.
+GitHub Issues is disabled for couplesalarm/couplesalarm.github.io. Codex completed the follow-up in the primary checkout on codex/homepage-details-20261222 at 8cc385d4ef26, based on 1937730. Keep the released opening intact. Use the existing App Store reviews and illustration to explain what the free browser check can show and what the couple confirms at the bedside. Provide a second test entry, matching visible and structured FAQ answers, and direct store actions after the questions.
 
-Brian approved the homepage and authorized publication on December 22, 2026. Publish through the existing GitHub Pages build from main. Verify the deployed revision, media, tone test and both store destinations. Campaigns and native releases are outside this change.
+Local checks passed. The Node suite passed 259 tests with two PostgreSQL integration checks skipped. The three intercepted Chromium browser suites passed. Both badge sets carried the same campaign parameters, and both test entry points used the same dialog. Chromium and WebKit checks across 12 viewport sizes from 320 to 1920 pixels covered badge placement, FAQ expansion and horizontal overflow. At 390 and 1440 pixels, focus returned to the correct opener after closing the dialog. No physical phone or purchase was tested.
+
+The lower section is local and ready for visual review. The earlier release covered only PR #198. Publication and production verification of this follow-up remain pending.
