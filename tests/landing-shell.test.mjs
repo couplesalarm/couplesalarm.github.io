@@ -12,11 +12,11 @@ const ruleBody = (selector) => {
   return css.slice(at, css.indexOf("}", at));
 };
 
-test("retains the story and animates the app showcase in the dawn landing", () => {
+test("retains the story and shows a real app result before playback in the dawn landing", () => {
   assert.match(html, /class="hero-copy"/);
   assert.match(html, /class="product-preview"/);
-  assert.match(html, /class="app-showcase" aria-label="Couples Alarm walkthrough/);
-  assert.match(html, /<video autoplay muted loop playsinline[^>]*poster="assets\/setup-together-300\.webp[^"]*"[^>]*>\s*<source src="assets\/couples-alarm-walkthrough\.mp4" type="video\/mp4" media="not all and \(max-width: 767px\)">/);
+  assert.match(html, /class="app-showcase">\s*<a class="walkthrough-open"[^>]*>\s*<img class="showcase-phone" src="assets\/example-result\.png"[^>]+alt="Example result/);
+  assert.doesNotMatch(html, /<video autoplay/);
   assert.match(html, /assets\/couples-alarm-preview-poster-576\.webp\?v=20261016/);
   assert.match(html, /assets\/couples-alarm-preview\.mp4\?v=20261116-720p/);
   assert.match(html, /class="dawn-scene" aria-hidden="true"/);
@@ -24,18 +24,16 @@ test("retains the story and animates the app showcase in the dawn landing", () =
 
 test("keeps descriptive product copy with direct app download actions", () => {
   assert.match(html, /<title>Couples Alarm — Alarm App for Different Wake-Up Times<\/title>/);
-  assert.match(html, /People hear high pitches differently, so a quick test together can find an alarm tone only one of you hears\./);
+  assert.match(html, /People hear high pitches differently\. Take turns on one phone/);
   assert.match(html, /<meta name="description" content="An iPhone and Android alarm app for couples with different wake-up times\./);
   assert.doesNotMatch(html, /class="eyebrow"/);
   assert.match(html, /Your alarm doesn’t<br><span>have to be theirs\.<\/span>/);
-  assert.match(html, /<p class="hero-lede">For couples with different wake-up times\./);
   assert.doesNotMatch(html, /Wake up\.|Let them sleep|designed to wake one partner/);
   assert.doesNotMatch(html, /Get Couples Alarm|class="test-link"|class="cta-note"/);
   assert.doesNotMatch(html, /class="download-details"/);
   const footer = html.match(/<footer class="page-bottom">[\s\S]*?<\/footer>/)[0];
-  assert.match(html, /class="hero-social-bar"[\s\S]*class="social-nav"/);
-  assert.doesNotMatch(footer, /Partner with us|How it works|pricing|Google Play|Free setup/);
-  assert.match(html, /<a href="how-it-works\/">How it works<\/a>\s*<a href="guides\/">Guides<\/a>/);
+  assert.match(footer, /Partner with us[\s\S]*class="social-nav"/);
+  assert.match(html, /<a href="how-it-works\/">How it works<\/a>\s*<a href="download\/#pricing">Pricing<\/a>/);
   assert.match(html, /<a class="app-store-link" href="https:\/\/apps\.apple\.com\/us\/app\/couples-alarm\/id6792771975">[\s\S]*alt="Download on the App Store"/);
   assert.doesNotMatch(html, /morning-steps|aria-label="How Couples Alarm works"/);
 });
@@ -53,12 +51,12 @@ test("permits responsive reflow and keeps controls in the video player", () => {
   assert.match(ruleBody(".product-preview video"), /height:\s*auto/);
   assert.match(ruleBody(".product-preview video"), /object-fit:\s*contain/);
   assert.doesNotMatch(ruleBody(".product-preview video"), /max-height/);
-  assert.match(css, /@media \(hover: hover\) and \(pointer: fine\) \{\s*\.video-open \{[^}]*\}\s*\.video-open:hover \{ transform: translateY\(-3px\)/);
+  assert.match(css, /prefers-reduced-motion: no-preference[\s\S]*?\.hero-media a:hover \{ transform: translateY\(-3px\)/);
 });
 
-test("puts the sound test directly before the store badges", () => {
-  assert.match(html, /class="hero-lede"[^>]*>[^<]*<\/p>\s*<div class="hero-actions">\s*<a class="tone-test-primary" href="compatibility\/">\s*<img class="tone-test-wave"[^>]*alt="" aria-hidden="true">\s*<span class="tone-test-copy">\s*<span class="tone-test-wide-label">Try together<\/span>\s*<span class="tone-test-phone-label">Tap to try together<\/span>\s*<small>Free 2-minute tone check<\/small>\s*<\/span>\s*<span class="tone-test-mobile-wave" aria-hidden="true">(?:<i><\/i>){5}<\/span>\s*<\/a>\s*<div class="app-badges">/);
-  assert.doesNotMatch(html, /About 2 minutes|free two-minute sound test|Hear it for yourself/i);
+test("keeps the free test, both stores and the offer together before media and reviews", () => {
+  assert.match(html, /class="hero-actions">\s*<a class="tone-test-primary" href="compatibility\/">[\s\S]*?Try the free 2-minute tone test\s*<\/a>\s*<div class="app-badges">/);
+  assert.match(html, /class="google-play-link"[\s\S]*?class="hero-price">First month free after setup\.[\s\S]*?\$9\.99 once[\s\S]*?No subscription\.[\s\S]*?class="hero-media"[\s\S]*?id="reviews-title"/);
 });
 
 test("provides a native sound-test dialog with a visible close and the standalone fallback", () => {
@@ -91,17 +89,10 @@ test("backdrop dismissal needs an uninterrupted primary click that starts and en
   assert.equal(dismissals, 1);
 });
 
-test("sound test button has a visible boundary and animated waveform", () => {
+test("the waveform is decorative and the preview has a pause control", () => {
   assert.match(ruleBody(".tone-test-primary"), /min-height: 54px/);
   assert.match(ruleBody(".tone-test-primary"), /border: 1px solid/);
-  assert.match(ruleBody(".tone-test-wave"), /animation: tone-wave-breathe 2.4s ease-in-out infinite/);
-  assert.match(css, /tone-test-primary:focus-visible \{ outline: 3px/);
-});
-
-test("homepage has one decorative waveform and respects reduced motion", () => {
-  const source = [html, css, videoScript].join("\n");
-  assert.doesNotMatch(source, /preview-toggle|Pause preview|Resume preview|wave-toggle/);
-  assert.match(css, /@media \(max-width: 767px\) and \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\.tone-test-mobile-wave i \{ animation: tone-wave-breathe/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.tone-test-wave \{ animation: none/);
-  assert.doesNotMatch(html, /tone-test-mobile-play/);
+  assert.match(html, /class="tone-test-wave"[^>]*alt="" aria-hidden="true"/);
+  assert.match(html, /class="preview-toggle" type="button" hidden aria-label="Pause preview"/);
+  assert.match(videoScript, /prefers-reduced-motion: reduce/);
 });

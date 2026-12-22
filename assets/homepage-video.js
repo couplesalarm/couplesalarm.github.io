@@ -7,15 +7,20 @@ import { dismissOnBackdrop } from "./dialog-backdrop.js?v=20261125";
   const player = document.querySelector("#story-player");
   const close = document.querySelector(".video-close");
   const soundTest = document.querySelector(".sound-test-dialog");
-  const walkthrough = document.querySelector(".showcase-phone video");
+  const walkthrough = document.querySelector(".walkthrough-open");
+  const title = document.querySelector("#video-title");
+  const toggle = document.querySelector(".preview-toggle");
+  let opener = trigger;
+  let userPaused = false;
   let inView = !("IntersectionObserver" in window);
   let autoplayBlocked = false;
 
   // Phones show the still poster with Play and never start the hero on their own.
   const phone = window.matchMedia("(max-width: 767px)");
-
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const canPreview = () =>
-    !phone.matches && inView && !document.hidden && !dialog.open && !soundTest?.open && !autoplayBlocked;
+    !phone.matches && !reduce.matches && !userPaused && inView && !document.hidden &&
+    !dialog.open && !soundTest?.open && !autoplayBlocked;
 
   function syncPreview() {
     if (!canPreview()) {
@@ -24,47 +29,47 @@ import { dismissOnBackdrop } from "./dialog-backdrop.js?v=20261125";
       if (!preview.hasAttribute("src")) preview.src = trigger.href;
       preview.muted = true;
       preview.play().catch(error => {
-        if (error.name !== "AbortError") autoplayBlocked = true;
+        if (error.name !== "AbortError") {
+          autoplayBlocked = true;
+          toggle.hidden = true;
+        }
       });
     }
   }
 
   preview.addEventListener("playing", () => {
     if (!canPreview()) preview.pause();
+    else toggle.hidden = false;
   });
   document.addEventListener("visibilitychange", syncPreview);
 
   if (soundTest) {
-    new MutationObserver(() => {
-      syncPreview();
-      if (soundTest.open) walkthrough.pause();
-      else if (!document.hidden && !phone.matches) walkthrough.play().catch(() => {});
-    }).observe(soundTest, { attributes: true, attributeFilter: ["open"] });
-    walkthrough.addEventListener("play", () => {
-      if (soundTest.open || phone.matches) walkthrough.pause();
-    });
+    new MutationObserver(syncPreview).observe(soundTest, { attributes: true, attributeFilter: ["open"] });
   }
 
-  // Crossing the phone width (rotation, resize) swaps between poster and motion.
-  function syncPhone() {
-    if (phone.matches) {
-      walkthrough.pause();
+  toggle.addEventListener("click", () => {
+    userPaused = !userPaused;
+    toggle.setAttribute("aria-label", userPaused ? "Resume preview" : "Pause preview");
+    syncPreview();
+  });
+
+  function syncMotion() {
+    if (phone.matches || reduce.matches) {
+      toggle.hidden = true;
+      preview.pause();
       if (preview.hasAttribute("src")) {
-        preview.pause();
         preview.removeAttribute("src");
-        preview.load(); // Back to the poster, not a stopped frame.
+        preview.load(); // Return to the poster.
       }
     } else {
-      // Its <source> is skipped on phones, so ask again once it applies.
-      if (!walkthrough.currentSrc) walkthrough.load();
-      if (!soundTest?.open) walkthrough.play().catch(() => {});
+      toggle.hidden = !userPaused;
       syncPreview();
     }
   }
-  if (phone.addEventListener) phone.addEventListener("change", syncPhone);
-  else phone.addListener(syncPhone);
-  if (phone.matches) syncPhone();
-
+  for (const query of [phone, reduce]) {
+    if (query.addEventListener) query.addEventListener("change", syncMotion);
+    else query.addListener(syncMotion);
+  }
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
@@ -75,23 +80,25 @@ import { dismissOnBackdrop } from "./dialog-backdrop.js?v=20261125";
   syncPreview();
 
   if (typeof dialog.showModal !== "function") return;
-  trigger.setAttribute("aria-haspopup", "dialog");
-  trigger.addEventListener("click", event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (soundTest?.open) return;
-    dialog.showModal();
-    preview.pause();
-    if (!player.hasAttribute("src")) {
-      player.poster = preview.poster;
-      player.src = trigger.href;
-    }
-    player.currentTime = 0;
-    player.muted = false;
-    player.play().catch(() => {
-      // Native controls remain available if the browser declines playback.
+  for (const link of [trigger, walkthrough]) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (dialog.open || soundTest?.open) return;
+      opener = link;
+      title.textContent = link === trigger ? "Couples Alarm video" : "Couples Alarm walkthrough";
+      preview.pause();
+      if (player.src !== link.href) {
+        player.poster = link === trigger ? preview.poster : "";
+        player.src = link.href;
+      }
+      player.currentTime = 0;
+      player.muted = false;
+      dialog.showModal();
+      player.play().catch(() => {}); // Native controls remain available.
     });
-  });
+  }
 
   function closePlayer() {
     player.pause();
@@ -107,7 +114,7 @@ import { dismissOnBackdrop } from "./dialog-backdrop.js?v=20261125";
   dialog.addEventListener("close", () => {
     if (dialog.open) return;
     player.pause();
-    trigger.focus({ preventScroll: true });
+    opener.focus({ preventScroll: true });
     syncPreview();
   });
 })();

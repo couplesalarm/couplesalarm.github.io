@@ -71,6 +71,20 @@ try {
   assert.equal(playURL.searchParams.get("referrer"), query);
   assert.equal(playURL.searchParams.has("gclid"), false);
 
+  // A small phone should show both destinations and the offer before the videos.
+  for (const [width, height] of [[375, 667], [390, 844]]) {
+    await page.setViewportSize({ width, height });
+    const [apple, play, price, test, video, phone] = await Promise.all(
+      [appStore, playStore, ...[".hero-price", ".tone-test-primary", ".video-open", ".showcase-phone"]
+        .map(selector => page.locator(selector))].map(locator => locator.boundingBox()));
+    for (const box of [apple, play, price, test]) {
+      assert.ok(box.y >= 0 && box.y + box.height <= height && box.x >= 0 && box.x + box.width <= width);
+    }
+    assert.ok(apple.y < price.y && play.y < price.y && price.y < test.y);
+    assert.ok(test.y < video.y && test.y < phone.y && video.x + video.width <= phone.x);
+    assert.equal(await page.locator("#product-preview").getAttribute("src"), null);
+  }
+
   // Route both clicks through the real anchors. Block only their default
   // external navigation so the same document can run the rest of the test.
   await page.evaluate(() => document.addEventListener("click", event => {

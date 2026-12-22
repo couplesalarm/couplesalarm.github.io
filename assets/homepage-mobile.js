@@ -2,17 +2,15 @@
 // this file; here the same nodes are regrouped, never copied. Runs during
 // parsing, directly after the hero, so phones do not see a late reshuffle.
 (() => {
-  // Keep in step with the phone block in landing.css, the walkthrough <source>
-  // media attribute in index.html, and homepage-video.js.
+  // Keep in step with the phone block in landing.css and homepage-video.js.
   const phone = window.matchMedia("(max-width: 767px)");
   const header = document.querySelector(".site-header");
   const brand = header.querySelector(".brand");
   const nav = header.querySelector("nav");
   const links = [...nav.querySelectorAll("a")];
   const first = links[0];
-  const hero = document.querySelector(".hero");
-  const actions = hero.querySelector(".hero-actions");
-  const badges = hero.querySelector(".app-badges");
+  const actions = document.querySelector(".hero-actions");
+  const test = actions.querySelector(".tone-test-primary");
 
   const button = document.createElement("button");
   button.type = "button";
@@ -28,7 +26,7 @@
   function keepFocus(move) {
     const active = document.activeElement;
     move();
-    if (active && active !== document.activeElement && (nav.contains(active) || badges.contains(active))) {
+    if (active && active !== document.activeElement && (nav.contains(active) || test.contains(active))) {
       active.focus({ preventScroll: true });
       if (document.activeElement !== active && phone.matches) button.focus({ preventScroll: true });
     }
@@ -73,10 +71,10 @@
       || (toggleHadFocus && document.activeElement === document.body));
     keepFocus(() => {
       if (phone.matches) {
-        if (badges.parentNode !== hero) hero.append(badges);
+        if (actions.lastElementChild !== test) actions.append(test);
         setOpen(false);
       } else {
-        if (badges.parentNode !== actions) actions.append(badges);
+        if (actions.firstElementChild !== test) actions.prepend(test);
         useMode("wide");
         setOpen(true); // Wide screens list every link; the button is not rendered.
       }
