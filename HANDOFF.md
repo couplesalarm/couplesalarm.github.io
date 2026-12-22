@@ -6,4 +6,4 @@ Keep the original explainer and interactive test. Show the real result immediate
 
 Local verification passed. The Node suite passed 257 tests with two PostgreSQL integration checks skipped. All three intercepted Chromium browser suites passed, including store attribution, hidden and visible badges, and simulated tone completion. Local Chromium and WebKit checks covered 12 viewport sizes from 320 to 1920 pixels, the mobile menu, dialogs and playback controls. Chromium playback advanced for both clips. For the desktop and phone views see the local review in the development conversation. No physical device, paid purchase, live metrics or production verification was performed.
 
-No pending implementation edits. Next step is visual approval and a separate release decision. No push, PR, deployment or campaign change is authorized by this handoff.
+Brian approved the homepage and authorized publication on December 22, 2026. Publish through the existing GitHub Pages build from main. Verify the deployed revision, media, tone test and both store destinations. Campaigns and native releases are outside this change.
