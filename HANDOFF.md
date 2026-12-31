@@ -2,11 +2,13 @@
 
 ## Header, previews and reviews
 
-Brian owns review and publication. GitHub Issues is disabled for [the website](https://github.com/couplesalarm/couplesalarm.github.io). The primary checkout is on `codex/homepage-social-header`, based on `4d4bf13c1fad`. This change is local. The December 22 approval covered the earlier homepage only.
+Brian approved publishing the homepage on December 31, 2026. GitHub Issues is disabled for [the website](https://github.com/couplesalarm/couplesalarm.github.io). The approved changes are in `b0bb301` and `257c619` on `codex/homepage-social-header`, based on `4d4bf13c1fad`. GitHub Pages publishes the root of `main` to [couplesalarm.com](https://couplesalarm.com/).
 
 The follow-up to `b0bb301` softens all six social icons beside the desktop navigation. On phones they sit between the tone-test button and previews. The same links stay in the header if there is too little height or scripts are disabled. Both previews still play without captions. Both reviews remain, and the centered footer keeps its site links without the creator credit.
 
-The Node suite passed 263 tests and skipped two opt-in PostgreSQL checks. All three intercepted browser suites passed. Chromium and WebKit passed 44 layout checks across 18 screen sizes, including four sizes per browser with scripts disabled. The row stayed visible and retained keyboard focus through rotation and text resizing up to 175%. Chrome and WebKit played both videos on phone and desktop layouts. Firefox timed out during startup on the initial pass. No physical device or production verification was performed.
+Before publication, the Node suite passed 263 tests and skipped two opt-in PostgreSQL checks. All three intercepted browser suites passed. Chromium and WebKit passed 44 layout checks across 18 screen sizes, including four sizes per browser with scripts disabled. The row stayed visible and retained keyboard focus through rotation and text resizing up to 175%. Chrome and WebKit played both videos on phone and desktop layouts. Firefox timed out during startup on the initial pass. No physical device was tested.
+
+For release verification, match the Pages deployment to the merge, compare the live HTML, stylesheet and mobile script with the approved revision, and check the links, reviews, menu and media on phone and desktop layouts.
 
 ## Earlier homepage work · December 22, 2026
 
