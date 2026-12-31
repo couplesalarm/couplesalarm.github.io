@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://couplesalarm.com/">
   <link rel="icon" href="assets/app-icon.png" type="image/png">
   <title>Couples Alarm — Alarm App for Different Wake-Up Times</title>
-  <link rel="stylesheet" href="landing.css?v=20261222-details">
+  <link rel="stylesheet" href="landing.css?v=20261231-social">
   <link rel="preload" as="image" href="assets/dawn-bedroom.webp">
   <script type="application/ld+json">
     {
@@ -142,16 +142,29 @@
   <a class="skip-link" href="#content">Skip to content</a>
 
   <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="./" aria-label="Couples Alarm home">
-        <img src="assets/app-icon-64.png" alt="" width="42" height="42">
-        <span>Couples Alarm</span>
-      </a>
+    <header class="masthead">
+      <div class="site-header">
+        <a class="brand" href="./" aria-label="Couples Alarm home">
+          <img src="assets/app-icon-64.png" alt="" width="42" height="42">
+          <span>Couples Alarm</span>
+        </a>
 
-      <nav aria-label="Primary navigation">
-        <a href="how-it-works/">How it works</a>
-        <a href="download/#pricing">Pricing</a>
-        <a href="support/">Support</a>
+        <nav aria-label="Primary navigation">
+          <a href="how-it-works/">How it works</a>
+          <a href="download/#pricing">Pricing</a>
+          <a href="support/">Support</a>
+        </nav>
+      </div>
+
+      <nav class="social-nav" aria-label="Social media">
+        <ul>
+          <li><a href="https://www.instagram.com/couplesalarm/" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Instagram (opens in a new tab)"><img class="social-icon" src="assets/social-icons/instagram.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://www.facebook.com/61592287126145" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Facebook (opens in a new tab)"><img class="social-icon" src="assets/social-icons/facebook.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://x.com/couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on X (opens in a new tab)"><img class="social-icon" src="assets/social-icons/twitter-x.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://www.threads.com/@couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Threads (opens in a new tab)"><img class="social-icon" src="assets/social-icons/threads.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://www.youtube.com/@couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on YouTube (opens in a new tab)"><img class="social-icon" src="assets/social-icons/youtube.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+          <li><a href="https://www.tiktok.com/@couplesalarm2" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on TikTok (opens in a new tab)"><img class="social-icon" src="assets/social-icons/tiktok.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
+        </ul>
       </nav>
     </header>
 
@@ -181,18 +194,17 @@
 
           <div class="hero-media">
             <figure class="product-preview">
-              <a class="video-open" href="assets/couples-alarm-preview.mp4?v=20261116-720p" aria-label="Watch the Couples Alarm explainer, 28 seconds">
+              <a class="video-open" href="assets/couples-alarm-preview.mp4?v=20261116-720p" aria-label="Play the Couples Alarm explainer">
                 <video id="product-preview" preload="none" muted playsinline loop width="720" height="1280" poster="assets/couples-alarm-preview-poster-576.webp?v=20261016" aria-hidden="true"></video>
                 <span class="video-play-icon" aria-hidden="true"><img src="assets/play-fill.svg" alt=""></span>
-                <span class="media-caption">Watch the video · 28s</span>
               </a>
               <button class="preview-toggle" type="button" hidden aria-label="Pause preview"></button>
             </figure>
 
             <figure class="app-showcase">
-              <a class="walkthrough-open" href="assets/couples-alarm-walkthrough.mp4">
+              <a class="walkthrough-open" href="assets/couples-alarm-walkthrough.mp4" aria-label="Play the Couples Alarm walkthrough">
                 <img class="showcase-phone" src="assets/example-result.png" width="432" height="936" alt="Example result showing a possible pitch match for Alex to wake first while Jordan sleeps.">
-                <span class="media-caption"><img src="assets/play-fill.svg" alt="">See the app · 33s</span>
+                <span class="video-play-icon" aria-hidden="true"><img src="assets/play-fill.svg" alt=""></span>
               </a>
             </figure>
           </div>
@@ -201,11 +213,7 @@
       </div>
 
       <div class="home-details">
-        <section class="home-band home-reviews-band" aria-labelledby="reviews-title">
-          <div class="section-head">
-            <h2 id="reviews-title">From the App Store</h2>
-            <a class="section-link" href="https://apps.apple.com/us/app/couples-alarm/id6792771975?see-all=reviews" target="_blank" rel="noopener noreferrer">Read reviews <span aria-hidden="true">↗</span></a>
-          </div>
+        <section class="home-band home-reviews-band" aria-label="App Store reviews">
           <blockquote class="review-quote">
             <p class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
             <p class="review-text">“Now I can wake up without disturbing him. He sleeps through the alarm.”</p>
@@ -289,22 +297,9 @@
     </main>
 
     <footer class="page-bottom">
-      <div class="footer-meta">
-        <span>Created by <a href="about/">Brian Markowitz</a></span>
-      </div>
       <nav class="footer-meta" aria-label="Site links">
         <span><a href="about/">Our story</a> <a href="guides/">Guides</a> <a href="support/">Support</a></span>
         <span><a href="privacy/">Privacy</a> <a href="work-with-us/">Partner with us</a></span>
-      </nav>
-      <nav class="social-nav" aria-label="Social media">
-        <ul>
-          <li><a href="https://www.instagram.com/couplesalarm/" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Instagram (opens in a new tab)"><img class="social-icon" src="assets/social-icons/instagram.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-          <li><a href="https://www.facebook.com/61592287126145" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Facebook (opens in a new tab)"><img class="social-icon" src="assets/social-icons/facebook.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-          <li><a href="https://x.com/couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on X (opens in a new tab)"><img class="social-icon" src="assets/social-icons/twitter-x.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-          <li><a href="https://www.threads.com/@couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on Threads (opens in a new tab)"><img class="social-icon" src="assets/social-icons/threads.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-          <li><a href="https://www.youtube.com/@couplesalarm" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on YouTube (opens in a new tab)"><img class="social-icon" src="assets/social-icons/youtube.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-          <li><a href="https://www.tiktok.com/@couplesalarm2" target="_blank" rel="noopener noreferrer" aria-label="Couples Alarm on TikTok (opens in a new tab)"><img class="social-icon" src="assets/social-icons/tiktok.svg" alt="" width="24" height="24" aria-hidden="true"></a></li>
-        </ul>
       </nav>
     </footer>
   </div>

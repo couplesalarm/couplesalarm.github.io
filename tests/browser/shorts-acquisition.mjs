@@ -71,14 +71,21 @@ try {
   assert.equal(playURL.searchParams.get("referrer"), query);
   assert.equal(playURL.searchParams.has("gclid"), false);
 
-  // A small phone should show both destinations and the offer before the videos.
-  for (const [width, height] of [[375, 667], [390, 844]]) {
+  // Social links remain visible with the phone menu closed, above the offer.
+  const socials = page.locator("header .social-nav a");
+  assert.equal(await socials.count(), 6);
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844]]) {
     await page.setViewportSize({ width, height });
     const [apple, play, price, test, video, phone] = await Promise.all(
       [appStore, playStore, ...[".hero-price", ".tone-test-primary", ".video-open", ".showcase-phone"]
         .map(selector => page.locator(selector))].map(locator => locator.boundingBox()));
     for (const box of [apple, play, price, test]) {
       assert.ok(box.y >= 0 && box.y + box.height <= height && box.x >= 0 && box.x + box.width <= width);
+    }
+    for (const link of await socials.all()) {
+      const box = await link.boundingBox();
+      assert.ok(box && box.x >= 0 && box.x + box.width <= width && box.y >= 0 && box.y + box.height <= apple.y);
+      assert.ok(box.width >= 44 && box.height >= 44);
     }
     assert.ok(apple.y < price.y && play.y < price.y && price.y < test.y);
     assert.ok(test.y < video.y && test.y < phone.y && video.x + video.width <= phone.x);

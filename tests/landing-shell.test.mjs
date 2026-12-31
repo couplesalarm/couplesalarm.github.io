@@ -19,7 +19,22 @@ test("retains the story and shows a real app result before playback in the dawn 
   assert.doesNotMatch(html, /<video autoplay/);
   assert.match(html, /assets\/couples-alarm-preview-poster-576\.webp\?v=20261016/);
   assert.match(html, /assets\/couples-alarm-preview\.mp4\?v=20261116-720p/);
+  assert.match(html, /class="video-open"[^>]+aria-label="Play the Couples Alarm explainer"/);
+  assert.match(html, /class="walkthrough-open"[^>]+aria-label="Play the Couples Alarm walkthrough"/);
+  assert.doesNotMatch(html, /media-caption|Watch the video|See the app/i);
   assert.match(html, /class="dawn-scene" aria-hidden="true"/);
+});
+
+test("all six social profiles are in the header and separate from the mobile menu", () => {
+  const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0];
+  const social = header.match(/<nav class="social-nav" aria-label="Social media">([\s\S]*?)<\/nav>/)[1];
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const profiles = schema["@graph"].find(item => item["@type"] === "Organization").sameAs
+    .filter(url => !/apps\.apple\.com|play\.google\.com/.test(url));
+  assert.equal(profiles.length, 6);
+  assert.deepEqual([...social.matchAll(/href="([^"]+)"/g)].map(match => match[1]).sort(), profiles.sort());
+  assert.equal((social.match(/aria-label="Couples Alarm on [^"]+"/g) || []).length, 6);
+  assert.equal((html.match(/class="social-icon"/g) || []).length, 6);
 });
 
 test("keeps descriptive product copy with direct app download actions", () => {
@@ -32,7 +47,8 @@ test("keeps descriptive product copy with direct app download actions", () => {
   assert.doesNotMatch(html, /Get Couples Alarm|class="test-link"|class="cta-note"/);
   assert.doesNotMatch(html, /class="download-details"/);
   const footer = html.match(/<footer class="page-bottom">[\s\S]*?<\/footer>/)[0];
-  assert.match(footer, /Partner with us[\s\S]*class="social-nav"/);
+  assert.match(footer, /Our story[\s\S]*Partner with us/);
+  assert.doesNotMatch(footer, /Created by|Brian Markowitz|social-nav/);
   assert.match(html, /<a href="how-it-works\/">How it works<\/a>\s*<a href="download\/#pricing">Pricing<\/a>/);
   assert.match(html, /<a class="app-store-link" href="https:\/\/apps\.apple\.com\/us\/app\/couples-alarm\/id6792771975">[\s\S]*alt="Download on the App Store"/);
   assert.doesNotMatch(html, /morning-steps|aria-label="How Couples Alarm works"/);
@@ -56,7 +72,14 @@ test("permits responsive reflow and keeps controls in the video player", () => {
 
 test("keeps the free test, both stores and the offer together before media and reviews", () => {
   assert.match(html, /class="hero-actions">\s*<a class="tone-test-primary" href="compatibility\/">[\s\S]*?Try the free 2-minute tone test\s*<\/a>\s*<div class="app-badges">/);
-  assert.match(html, /class="google-play-link"[\s\S]*?class="hero-price">First month free after setup\.[\s\S]*?\$9\.99 once[\s\S]*?No subscription\.[\s\S]*?class="hero-media"[\s\S]*?id="reviews-title"/);
+  assert.match(html, /class="google-play-link"[\s\S]*?class="hero-price">First month free after setup\.[\s\S]*?\$9\.99 once[\s\S]*?No subscription\.[\s\S]*?class="hero-media"[\s\S]*?class="review-quote"/);
+});
+
+test("keeps both reviews inline without a redundant heading or store link", () => {
+  const reviews = html.match(/<section [^>]*aria-label="App Store reviews">([\s\S]*?)<\/section>/)[1];
+  assert.equal((reviews.match(/<blockquote class="review-quote">/g) || []).length, 2);
+  assert.match(reviews, /Vaneslora[\s\S]*Njordall/);
+  assert.doesNotMatch(reviews, /<h2|<a\b|From the App Store|Read reviews/i);
 });
 
 test("provides a native sound-test dialog with a visible close and the standalone fallback", () => {

@@ -1,11 +1,15 @@
-# Couples Alarm homepage · December 22, 2026
+# Couples Alarm homepage · December 31, 2026
 
-Brian owns the product decision. The opening section shipped in [PR #198](https://github.com/couplesalarm/couplesalarm.github.io/pull/198) at 1937730. GitHub Pages deployment 8766513269 succeeded. The production files matched the approved tree. Both videos played, the tone test opened, and QA visits reached both store listings.
+## Header, previews and reviews
 
-## Lower homepage
+Brian owns review and publication. GitHub Issues is disabled for [the website](https://github.com/couplesalarm/couplesalarm.github.io). The primary checkout is on `codex/homepage-social-header`, based on `4d4bf13c1fad`. This change is local. The December 22 approval covered the earlier homepage only.
 
-GitHub Issues is disabled for couplesalarm/couplesalarm.github.io. Codex completed the follow-up in the primary checkout on codex/homepage-details-20261222 at 8cc385d4ef26, based on 1937730. Keep the released opening intact. Use the existing App Store reviews and illustration to explain what the free browser check can show and what the couple confirms at the bedside. Provide a second test entry, matching visible and structured FAQ answers, and direct store actions after the questions.
+All six social profiles appear on first load, beside the desktop links or underneath the phone navigation with its menu closed. Both previews still play without caption text. The two reviews stand on their own, and the centered footer retains the site links without the creator credit.
 
-Local checks passed. The Node suite passed 259 tests with two PostgreSQL integration checks skipped. The three intercepted Chromium browser suites passed. Both badge sets carried the same campaign parameters, and both test entry points used the same dialog. Chromium and WebKit checks across 12 viewport sizes from 320 to 1920 pixels covered badge placement, FAQ expansion and horizontal overflow. At 390 and 1440 pixels, focus returned to the correct opener after closing the dialog. No physical phone or purchase was tested.
+The Node suite passed 261 tests and skipped two opt-in PostgreSQL checks. All three intercepted browser suites passed. Chromium and WebKit passed 44 layout checks across 18 screen sizes, including four sizes per browser with scripts disabled. Checks covered the social links, keyboard focus, menus, reviews and dialog controls. Chrome and WebKit played both videos on phone and desktop layouts. Firefox timed out during startup. No physical device or production verification was performed.
 
-Brian approved the lower homepage and authorized publication on December 22, 2026. Release through GitHub Pages from main. Verify the live files, reviews, FAQs, both tone test buttons and both sets of store links against this revision.
+## Earlier homepage work · December 22, 2026
+
+[PR #198](https://github.com/couplesalarm/couplesalarm.github.io/pull/198) shipped the opening section at `1937730`. GitHub Pages deployment 8766513269 succeeded. Production files matched, both videos played, the tone test opened, and QA visits reached both stores.
+
+Brian approved publication of the lower homepage in [PR #199](https://github.com/couplesalarm/couplesalarm.github.io/pull/199), merged as `6c22d1c`. The earlier local candidate `8cc385d4ef26` passed 259 Node checks, three Chromium suites and 12 layout sizes in Chromium and WebKit. Its handoff left live verification of the reviews, FAQs, tone-test buttons and store links open.
