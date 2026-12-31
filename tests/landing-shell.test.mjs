@@ -25,7 +25,7 @@ test("retains the story and shows a real app result before playback in the dawn 
   assert.match(html, /class="dawn-scene" aria-hidden="true"/);
 });
 
-test("all six social profiles are in the header and separate from the mobile menu", () => {
+test("all six social profiles start in the header outside the primary menu without scripts", () => {
   const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)[0];
   const social = header.match(/<nav class="social-nav" aria-label="Social media">([\s\S]*?)<\/nav>/)[1];
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);

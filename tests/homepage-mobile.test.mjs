@@ -40,10 +40,14 @@ class El {
 let doc;
 
 const LINKS = ["How it works", "Pricing", "Support"];
-function homepage({ matches = true, room = 331, first = 80 } = {}) {
+function homepage({ matches = true, room = 331, first = 80, height = 667 } = {}) {
   doc = new El("document");
   const header = new El("header", () => page.room), brand = new El("brand", 134), hero = new El("hero");
   const nav = new El("nav", () => (header.dataset.nav === "more" ? first + 8 : 0) + 60);
+  const masthead = new El("masthead"), social = new El("social"), profile = new El("profile");
+  social.append(profile);
+  social.offsetHeight = 44;
+  masthead.append(header, social);
   const copy = new El("copy"), actions = new El("actions"), media = new El("media"), badges = new El("badges");
   const links = LINKS.map(name => new El(name));
   nav.append(...links);
@@ -54,15 +58,20 @@ function homepage({ matches = true, room = 331, first = 80 } = {}) {
   hero.append(copy, media);
   nav.querySelectorAll = () => links;
   header.querySelector = s => ({ ".brand": brand, nav })[s];
-  doc.querySelector = s => ({ ".site-header": header, ".hero-actions": actions })[s];
+  doc.querySelector = s => ({ ".site-header": header, ".hero-actions": actions, ".social-nav": social })[s];
   let made = 0;
   doc.createElement = () => new El(["button", "panel"][made++]);
   const phone = new El("media"); phone.matches = matches;
   const win = new El("window"); win.matchMedia = query => { page.query = query; return phone; };
-  const page = { room, header, nav, hero, links, toneTest, win };
+  const page = { room, header, nav, hero, links, toneTest, win, masthead, social, profile, testBottom: 450 };
+  win.innerHeight = height;
+  win.scrollY = 0;
+  toneTest.getBoundingClientRect = () => ({
+    bottom: page.testBottom + (masthead.contains(social) ? social.offsetHeight : 0) - win.scrollY,
+  });
   let resized;
   win.ResizeObserver = class { constructor(fn) { resized = fn; } observe() {} };
-  vm.runInNewContext(mobileScript, { window: win, document: doc, ResizeObserver: win.ResizeObserver, getComputedStyle: () => ({ columnGap: "8px" }) });
+  vm.runInNewContext(mobileScript, { window: win, document: doc, ResizeObserver: win.ResizeObserver, getComputedStyle: () => ({ columnGap: "8px", rowGap: "16px" }) });
   page.button = nav.childNodes.find(n => n.name === "button");
   page.panel = nav.childNodes.find(n => n.name === "panel");
   page.resize = value => { page.room = value; resized(); };
@@ -73,7 +82,7 @@ function homepage({ matches = true, room = 331, first = 80 } = {}) {
 const MORE = [LINKS[0], "button", "panel", ...LINKS.slice(1)];
 const MENU = ["button", "panel", ...LINKS];
 const DESKTOP_HERO = ["copy", "h1", "lede", "actions", "sound test", "badges", "price", "media"];
-const PHONE_HERO = ["copy", "h1", "lede", "actions", "badges", "price", "sound test", "media"];
+const PHONE_HERO = ["copy", "h1", "lede", "actions", "badges", "price", "sound test", "social", "profile", "media"];
 
 test("phone nav shows How it works plus More when the row fits, otherwise Menu with every link", () => {
   const page = homepage();
@@ -140,6 +149,41 @@ test("moving from phones to desktop returns the disclosure focus to How it works
   page.button.focus();
   page.cross(false);
   assert.equal(doc.activeElement, page.links[0]);
+});
+
+test("social links follow the phone test when they fit and keep focus when moved", () => {
+  const page = homepage({ height: 509 });
+  assert.ok(page.masthead.contains(page.social));
+  page.profile.focus();
+  page.win.scrollY = 200;
+  page.win.fire("resize");
+  assert.ok(page.masthead.contains(page.social), "scrolling must not affect the fit");
+  page.win.innerHeight = 510;
+  page.win.fire("resize");
+  assert.deepEqual(page.hero.order, PHONE_HERO);
+  assert.equal(doc.activeElement, page.profile);
+  page.win.fire("resize");
+  assert.deepEqual(page.hero.order, PHONE_HERO, "rechecking the same height keeps the row in place");
+  page.cross(false);
+  assert.ok(page.masthead.contains(page.social));
+  assert.equal(doc.activeElement, page.profile);
+  page.cross(true);
+  assert.deepEqual(page.hero.order, PHONE_HERO);
+  page.win.innerHeight = 375;
+  page.win.fire("resize");
+  assert.ok(page.masthead.contains(page.social));
+  assert.equal(doc.activeElement, page.profile);
+});
+
+test("enlarged text can move the social links back to the header without a viewport resize", () => {
+  const page = homepage({ height: 568 });
+  assert.deepEqual(page.hero.order, PHONE_HERO);
+  page.testBottom = 550;
+  page.resize(page.room);
+  assert.ok(page.masthead.contains(page.social));
+  page.testBottom = 450;
+  page.resize(page.room);
+  assert.deepEqual(page.hero.order, PHONE_HERO);
 });
 
 test("wide screens keep the source order and ignore the phone disclosure handlers", () => {

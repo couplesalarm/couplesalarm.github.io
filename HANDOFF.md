@@ -4,9 +4,9 @@
 
 Brian owns review and publication. GitHub Issues is disabled for [the website](https://github.com/couplesalarm/couplesalarm.github.io). The primary checkout is on `codex/homepage-social-header`, based on `4d4bf13c1fad`. This change is local. The December 22 approval covered the earlier homepage only.
 
-All six social profiles appear on first load, beside the desktop links or underneath the phone navigation with its menu closed. Both previews still play without caption text. The two reviews stand on their own, and the centered footer retains the site links without the creator credit.
+The follow-up to `b0bb301` softens all six social icons beside the desktop navigation. On phones they sit between the tone-test button and previews. The same links stay in the header if there is too little height or scripts are disabled. Both previews still play without captions. Both reviews remain, and the centered footer keeps its site links without the creator credit.
 
-The Node suite passed 261 tests and skipped two opt-in PostgreSQL checks. All three intercepted browser suites passed. Chromium and WebKit passed 44 layout checks across 18 screen sizes, including four sizes per browser with scripts disabled. Checks covered the social links, keyboard focus, menus, reviews and dialog controls. Chrome and WebKit played both videos on phone and desktop layouts. Firefox timed out during startup. No physical device or production verification was performed.
+The Node suite passed 263 tests and skipped two opt-in PostgreSQL checks. All three intercepted browser suites passed. Chromium and WebKit passed 44 layout checks across 18 screen sizes, including four sizes per browser with scripts disabled. The row stayed visible and retained keyboard focus through rotation and text resizing up to 175%. Chrome and WebKit played both videos on phone and desktop layouts. Firefox timed out during startup on the initial pass. No physical device or production verification was performed.
 
 ## Earlier homepage work · December 22, 2026
 
