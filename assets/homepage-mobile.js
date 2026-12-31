@@ -11,6 +11,8 @@
   const first = links[0];
   const actions = document.querySelector(".hero-actions");
   const test = actions.querySelector(".tone-test-primary");
+  const social = document.querySelector(".social-nav");
+  const masthead = social.parentNode;
 
   const button = document.createElement("button");
   button.type = "button";
@@ -26,7 +28,8 @@
   function keepFocus(move) {
     const active = document.activeElement;
     move();
-    if (active && active !== document.activeElement && (nav.contains(active) || test.contains(active))) {
+    if (active && active !== document.activeElement &&
+        (nav.contains(active) || test.contains(active) || social.contains(active))) {
       active.focus({ preventScroll: true });
       if (document.activeElement !== active && phone.matches) button.focus({ preventScroll: true });
     }
@@ -66,12 +69,30 @@
   let toggleHadFocus = false;
   document.addEventListener("focusin", event => { toggleHadFocus = event.target === button; });
 
+  function fitSocials() {
+    let destination = masthead;
+    if (phone.matches) {
+      // In the header the row already pushes the test down by its own height.
+      // Measure from the document top so scrolling never changes the placement.
+      const testBottom = test.getBoundingClientRect().bottom + window.scrollY;
+      const extraHeight = social.parentNode === actions ? social.offsetHeight : 0;
+      const gap = parseFloat(getComputedStyle(actions).rowGap);
+      if (testBottom + gap + extraHeight <= window.innerHeight) destination = actions;
+    }
+    if (social.parentNode !== destination) keepFocus(() => destination.append(social));
+  }
+
+  function fitHeader() {
+    fitNav();
+    fitSocials();
+  }
+
   function layout() {
     const returnToFirstLink = !phone.matches && (document.activeElement === button
       || (toggleHadFocus && document.activeElement === document.body));
     keepFocus(() => {
       if (phone.matches) {
-        if (actions.lastElementChild !== test) actions.append(test);
+        actions.append(test, social);
         setOpen(false);
       } else {
         if (actions.firstElementChild !== test) actions.prepend(test);
@@ -80,7 +101,7 @@
       }
     });
     if (returnToFirstLink) first.focus({ preventScroll: true });
-    fitNav();
+    fitHeader();
   }
 
   button.addEventListener("click", () => setOpen(!isOpen()));
@@ -107,11 +128,13 @@
   layout();
 
   if ("ResizeObserver" in window) {
-    // The brand does not change with the mode, so this cannot feed back on itself.
-    const observer = new ResizeObserver(fitNav);
+    // Recheck text resizing independently of changes to the viewport height.
+    const observer = new ResizeObserver(fitHeader);
     observer.observe(header);
     observer.observe(brand);
+    observer.observe(test);
+    window.addEventListener("resize", fitSocials);
   } else {
-    window.addEventListener("resize", fitNav);
+    window.addEventListener("resize", fitHeader);
   }
 })();
