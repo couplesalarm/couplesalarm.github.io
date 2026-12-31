@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T23:47:15.873Z",
+  "generatedAt": "2026-12-31T22:41:24.751Z",
   "apple": {
     "mode": "automatic",
     "status": "partial",
-    "updatedAt": "2026-12-30T23:45:27.007Z",
+    "updatedAt": "2026-12-31T22:39:54.910Z",
     "startDate": "2026-08-12",
-    "throughDate": "2026-12-29",
-    "requestedThroughDate": "2026-12-29",
+    "throughDate": "2026-12-30",
+    "requestedThroughDate": "2026-12-30",
     "missingDates": [
       "2026-08-15",
       "2026-08-16",
@@ -934,9 +934,15 @@
         "firstTimeDownloads": 0,
         "netPaidUnlocks": 0,
         "estimatedProceedsUsd": 0
+      },
+      {
+        "date": "2026-12-30",
+        "firstTimeDownloads": 1,
+        "netPaidUnlocks": 0,
+        "estimatedProceedsUsd": 0
       }
     ],
-    "firstTimeDownloads": 40,
+    "firstTimeDownloads": 41,
     "netPaidUnlocks": 0,
     "estimatedProceedsUsd": 0,
     "usRatingCount": 3
@@ -970,9 +976,9 @@
         "name": "YouTube",
         "views": 23,
         "mode": "automatic",
-        "updatedAt": "2026-12-30T23:47:14.734Z",
+        "updatedAt": "2026-12-31T22:41:23.446Z",
         "url": "https://www.youtube.com/shorts/cIhu0YqJFW4",
-        "lastAttemptAt": "2026-12-30T23:47:14.734Z",
+        "lastAttemptAt": "2026-12-31T22:41:23.446Z",
         "status": "ok"
       }
     ]
@@ -980,7 +986,7 @@
   "website": {
     "schemaVersion": 1,
     "timezone": "UTC",
-    "generatedAt": "2026-12-30T23:47:14.359Z",
+    "generatedAt": "2026-12-31T22:41:22.984Z",
     "firstRecordedAt": "2026-10-10T05:14:53.728Z",
     "daily": [
       {
@@ -1633,11 +1639,19 @@
       },
       {
         "date": "2026-12-30",
-        "partial": true,
+        "partial": false,
         "visitors": 8,
         "visitorsWhoClicked": 2,
         "pageViews": 10,
         "appStoreClicks": 2
+      },
+      {
+        "date": "2026-12-31",
+        "partial": true,
+        "visitors": 10,
+        "visitorsWhoClicked": 1,
+        "pageViews": 14,
+        "appStoreClicks": 1
       }
     ],
     "diagnostics": {
@@ -3266,6 +3280,22 @@
           "deviceClass": "unknown",
           "pageViews": 3,
           "appStoreVisible": 2,
+          "foreground10s": 0
+        },
+        {
+          "date": "2026-12-31",
+          "campaign": "unattributed",
+          "deviceClass": "desktop",
+          "pageViews": 7,
+          "appStoreVisible": 5,
+          "foreground10s": 4
+        },
+        {
+          "date": "2026-12-31",
+          "campaign": "unattributed",
+          "deviceClass": "unknown",
+          "pageViews": 7,
+          "appStoreVisible": 3,
           "foreground10s": 0
         }
       ]
@@ -4956,6 +4986,36 @@
         "label": "/privacy/",
         "pageViews": 1,
         "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-31",
+        "label": "/",
+        "pageViews": 7,
+        "appStoreClicks": 1
+      },
+      {
+        "date": "2026-12-31",
+        "label": "/best-alarm-apps-for-couples/",
+        "pageViews": 1,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-31",
+        "label": "/compatibility/",
+        "pageViews": 1,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-31",
+        "label": "/privacy/",
+        "pageViews": 3,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-31",
+        "label": "Other page",
+        "pageViews": 2,
+        "appStoreClicks": 0
       }
     ],
     "campaigns": [
@@ -5845,6 +5905,18 @@
         "date": "2026-12-30",
         "label": "unattributed",
         "pageViews": 10,
+        "appStoreClicks": 0
+      },
+      {
+        "date": "2026-12-31",
+        "label": "owned_website",
+        "pageViews": 0,
+        "appStoreClicks": 1
+      },
+      {
+        "date": "2026-12-31",
+        "label": "unattributed",
+        "pageViews": 14,
         "appStoreClicks": 0
       }
     ],
@@ -6926,6 +6998,16 @@
       },
       {
         "date": "2026-12-30",
+        "label": "X",
+        "pageViews": 1
+      },
+      {
+        "date": "2026-12-31",
+        "label": "Direct / unknown",
+        "pageViews": 13
+      },
+      {
+        "date": "2026-12-31",
         "label": "X",
         "pageViews": 1
       }
