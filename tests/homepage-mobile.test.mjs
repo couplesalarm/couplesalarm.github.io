@@ -53,7 +53,7 @@ function homepage({ matches = true, room = 331, first = 80, height = 667 } = {})
   nav.append(...links);
   const toneTest = new El("sound test");
   actions.append(toneTest, badges, new El("price"));
-  actions.querySelector = s => s === ".tone-test-primary" ? toneTest : null;
+  actions.querySelector = s => s === ".test-options" ? toneTest : null;
   copy.append(new El("h1"), new El("lede"), actions);
   hero.append(copy, media);
   nav.querySelectorAll = () => links;

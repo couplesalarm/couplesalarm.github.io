@@ -156,11 +156,20 @@ h1 span { color: var(--signal); }
 /* Google's badge includes clear space around a 564 × 168 mark. */
 .google-play-link { overflow: hidden; }
 .google-play-link img { width: auto; height: calc(var(--badge-height) * 250 / 168); margin: calc(var(--badge-height) * -41 / 168); }
+.test-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .15rem;
+  max-width: 100%;
+  min-width: 0;
+}
 .tone-test-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   justify-self: start;
+  text-align: center;
+  text-wrap: balance;
   gap: 0.65rem;
   min-height: 54px;
   padding: 0.65rem 1.1rem;
@@ -538,6 +547,7 @@ h1 span { color: var(--signal); }
   .hero-lede { margin-top: 0.8rem; line-height: 1.45; }
   .hero-actions { margin-top: 1.15rem; gap: 1rem; justify-items: center; }
   .hero-price { text-align: center; margin-top: -0.35rem; text-wrap: balance; }
+  .test-options { width: 100%; }
   .tone-test-primary {
     width: 100%;
     background: #0e1428e6;

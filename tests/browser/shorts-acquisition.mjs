@@ -40,6 +40,9 @@ try {
   // Run the real tone-check DOM/controller with deterministic audio start and
   // timing. No speakers are used and no actual hearing data enters the test.
   await context.addInitScript(() => {
+    window.invitations = [];
+    Object.defineProperty(navigator, "share", { value: async share => window.invitations.push(share) });
+    window.audioOffset = 0;
     const parameter = () => ({
       setValueAtTime() {}, exponentialRampToValueAtTime() {},
       cancelScheduledValues() {}, linearRampToValueAtTime() {},
@@ -47,7 +50,7 @@ try {
     window.AudioContext = class extends EventTarget {
       state = "suspended";
       destination = {};
-      get currentTime() { return performance.now() / 1000; }
+      get currentTime() { return performance.now() / 1000 + window.audioOffset; }
       async resume() { this.state = "running"; }
       async close() { this.state = "closed"; }
       createGain() { return { gain: parameter(), connect() {}, disconnect() {} }; }
@@ -115,10 +118,17 @@ try {
   await appleEnd.click();
   await playEnd.click();
 
+  const freshTest = "https://couplesalarm.com/compatibility/";
+  const invite = page.locator(".hero [data-share-button]");
+  await invite.click();
+  assert.deepEqual(await page.evaluate(() => window.invitations.map(item => item.url)), [freshTest]);
+
   const modal = page.locator(".sound-test-dialog");
   const fitTest = page.locator(".fit-test");
   await fitTest.click();
   await modal.locator("[data-start-tone]").waitFor();
+  await modal.locator("[data-share-button]").click();
+  assert.deepEqual(await page.evaluate(() => window.invitations.map(item => item.url)), [freshTest, freshTest]);
   await page.keyboard.press("Escape");
   await modal.waitFor({state: "hidden"});
   assert.ok(await fitTest.evaluate(link => link === document.activeElement));
@@ -127,14 +137,23 @@ try {
   await modal.locator("[data-start-tone]").click();
   await modal.locator("[data-heard]").press("Enter");
   await modal.locator("[data-next-turn]").click();
+  assert.equal(await modal.locator("[data-share-button]").isVisible(), false);
+  await page.evaluate(() => { window.audioOffset += 6; });
   await modal.locator("[data-heard]").press("Enter");
   await modal.locator('[data-screen="result"]').waitFor({ state: "visible" });
+  const check = modal.getByRole("link", { name: "Try the free bedside check" });
+  assert.ok(await check.isVisible());
+  assert.equal(new URL(await check.evaluate(a => a.href)).pathname, "/download/");
+  assert.match(await modal.locator("[data-result-limit]").innerText(), /Does Partner One wake first/);
   await modal.getByRole("button", { name: "Redo turn for Partner One", exact: true }).click();
   await modal.locator("[data-cancel-redo]").click();
   await modal.locator('[data-screen="result"]').waitFor({ state: "visible" });
 
   await page.goto(`https://couplesalarm.com/compatibility/?ct=${campaign}`);
+  await page.locator("[data-share-button]").click();
+  assert.deepEqual(await page.evaluate(() => window.invitations.map(item => item.url)), [freshTest]);
   await page.locator("[data-start-tone]").click();
+  assert.equal(await page.locator("[data-share-button]").isVisible(), false);
   await page.locator("[data-heard]").press("Enter");
   await page.locator("[data-next-turn]").click();
   const completion = page.waitForResponse(response => response.status() === 204 &&

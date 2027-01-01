@@ -61,7 +61,7 @@ body:has(.sound-test-dialog[open]) { overflow: hidden; }
 }
 .sound-test-dialog .listen-screen::before,
 .sound-test-dialog .handoff-screen figure,
-.sound-test-dialog [data-result-next] { display: none; }
+.sound-test-dialog [data-result-next][data-fit="false"] { display: none; }
 .sound-test-dialog .listen-copy h1 em { color: var(--magenta); }
 .sound-test-dialog .tone-orbit { width: clamp(5.25rem, calc(100dvh - 32rem), 13rem); }
 .sound-test-dialog .listening-controls { min-height: 0; }

@@ -1,0 +1,37 @@
+.partner-invite {
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+}
+.partner-invite button:not([hidden]) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  min-height: 48px;
+  padding: .5rem;
+  border: 0;
+  background: transparent;
+  color: #abdfe4;
+  font: 600 .94rem/1.35 system-ui, sans-serif;
+  text-wrap: balance;
+  cursor: pointer;
+}
+.partner-invite button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.partner-invite svg { flex: none; }
+.partner-invite [data-share-link]:not([hidden]) {
+  display: block;
+  margin: auto;
+  overflow-wrap: anywhere;
+  user-select: all;
+  width: 100%;
+  max-width: 21rem;
+  font-size: 1rem;
+  color: #14213b;
+  background: #fff;
+  border: 0;
+  border-radius: .5rem;
+  padding: .55rem;
+}
+.partner-invite [role="status"] { color: #d3d8e3; margin: 0; font-size: .875rem; line-height: 1.4; }
+.partner-invite [role="status"]:not(:empty) { max-width: 20rem; margin: .3rem auto; }

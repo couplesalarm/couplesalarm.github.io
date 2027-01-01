@@ -276,6 +276,10 @@ for (const heardPartner of [0, 1]) {
     );
     assert.ok(parseFloat(p.el("[data-sweet-spot-band]").style.width) > 0);
     assert.equal(p.el("[data-result-next]").attributes.href, "../download/");
+    assert.equal(p.el("[data-result-next]").textContent, "Try the free bedside check");
+    const advice = p.el("[data-result-limit]").textContent;
+    assert.ok(advice.startsWith(`Does ${partners[heardPartner]} wake first?`));
+    assert.ok(advice.includes(`If ${partners[1 - heardPartner]} wakes first, this result doesn’t fit your schedule.`));
   });
 }
 
@@ -359,6 +363,8 @@ for (const kind of ["neither", "same", "late-and-unheard"]) {
     if (kind === "same") { p.advance(4); await heard(p); } else await unheard(p);
     assert.equal(p.el("[data-result-title]").textContent, "No clear match");
     assert.match(p.el("[data-result-for]").textContent, /no tone to suggest for either partner/);
+    assert.equal(p.el("[data-result-next]").attributes["data-fit"], "false");
+    assert.equal(p.el("[data-result-next]").attributes.href, "../");
     assert.equal(p.el("[data-sweet-spot-band]").hidden, true);
     await p.click("[data-restart]"); assert.equal(p.screen, "listen");
     await start(p); assert.equal(p.el("[data-listening-partner]").textContent, "Partner One");
