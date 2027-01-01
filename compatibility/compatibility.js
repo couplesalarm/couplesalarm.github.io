@@ -212,6 +212,8 @@ export function mountSoundTest(root, { scrollContainer = root.ownerDocument.defa
       button.hidden = !enabled && !(selector === "[data-heard]" && phase === "finished");
       button.disabled = !enabled;
     });
+    const invite = root.querySelector("[data-partner-invite]");
+    if (invite) invite.hidden = phase !== "idle" || turn !== 0 || responses[0] !== undefined;
     listeningStage.classList.toggle("is-idle", !["playing", "finished"].includes(phase));
     setText("[data-start-tone]", phase === "idle" ? "Start" : "Retry this turn");
     const copy = {
@@ -370,7 +372,8 @@ export function mountSoundTest(root, { scrollContainer = root.ownerDocument.defa
       ? `Based on your answers, ${partnerLabels[matchedPartner]} is more likely to hear a tone in this range than ${partnerLabels[otherPartner]}.`
       : "This test found no tone to suggest for either partner on this device.");
     const nextLink = root.querySelector("[data-result-next]");
-    nextLink.textContent = hasRange ? "Get Couples Alarm" : "About Couples Alarm";
+    nextLink.setAttribute("data-fit", String(hasRange));
+    nextLink.textContent = hasRange ? "Try the free bedside check" : "About Couples Alarm";
     nextLink.setAttribute("href", hasRange ? "../download/" : "../");
     setText(
       "[data-result-title]",
@@ -379,10 +382,10 @@ export function mountSoundTest(root, { scrollContainer = root.ownerDocument.defa
     setText(
       "[data-result-limit]",
       hasRange
-        ? "This is a starting point. In the app you each take a listening turn on your phone, preview a suggested tone and confirm it with a bedside fit check."
+        ? `Does ${partnerLabels[matchedPartner]} wake first? Take turns again in the app, then test the suggested tone together at your bedside. If ${partnerLabels[otherPartner]} wakes first, this result doesn’t fit your schedule.`
         : responses.every((response) => response === null)
           ? "Neither partner heard the sweep. Try another device with the same comfortable volume."
-          : "Your responses are too close for a useful range on this device.",
+          : "Your responses are too close for a useful range on this device. Keep using an alarm you trust.",
     );
     setText("[data-result-partner-one-label]", partnerLabels[0]);
     setText("[data-result-partner-two-label]", partnerLabels[1]);

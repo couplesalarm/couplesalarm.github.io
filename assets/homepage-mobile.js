@@ -10,7 +10,7 @@
   const links = [...nav.querySelectorAll("a")];
   const first = links[0];
   const actions = document.querySelector(".hero-actions");
-  const test = actions.querySelector(".tone-test-primary");
+  const test = actions.querySelector(".test-options");
   const social = document.querySelector(".social-nav");
   const masthead = social.parentNode;
 

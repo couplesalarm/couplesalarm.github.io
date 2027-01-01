@@ -15,7 +15,8 @@
   <link rel="canonical" href="https://couplesalarm.com/">
   <link rel="icon" href="assets/app-icon.png" type="image/png">
   <title>Couples Alarm — Alarm App for Different Wake-Up Times</title>
-  <link rel="stylesheet" href="landing.css?v=20261231-social-placement">
+  <link rel="stylesheet" href="assets/partner-invite.css?v=20270101-partners">
+  <link rel="stylesheet" href="landing.css?v=20270101-partners">
   <link rel="preload" as="image" href="assets/dawn-bedroom.webp">
   <script type="application/ld+json">
     {
@@ -125,7 +126,7 @@
               "name": "What happens after the free month?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Your free month starts when you finish setup. To keep full access after that, pay once ($9.99 in the U.S.). There’s no subscription. Alarms you’ve already scheduled stay active even if you don’t buy the app."
+                "text": "Your free month starts when you finish setup. To keep creating and editing alarms, pay once for lifetime Full Access ($9.99 in the U.S.). There’s no subscription. Alarms you’ve already scheduled stay active even if you don’t buy the app."
               }
             }
           ]
@@ -176,10 +177,20 @@
             <p class="hero-lede">People hear high pitches differently. Take turns on one phone to see if there’s an alarm tone you hear and your partner doesn’t.</p>
 
             <div class="hero-actions">
-              <a class="tone-test-primary" href="compatibility/">
-                <img class="tone-test-wave" src="assets/soundwave.svg" width="24" height="24" alt="" aria-hidden="true">
-                Try the free 2-minute tone test
-              </a>
+              <div class="test-options">
+                <a class="tone-test-primary" href="compatibility/">
+                  <img class="tone-test-wave" src="assets/soundwave.svg" width="24" height="24" alt="" aria-hidden="true">
+                  Try together · Free 2-min test
+                </a>
+                <div class="partner-invite" data-partner-invite>
+                  <button type="button" data-share-button data-invite hidden>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>
+                    Send to my partner for tonight
+                  </button>
+                  <span data-share-link tabindex="-1" hidden>https://couplesalarm.com/compatibility/</span>
+                  <p role="status" data-share-status></p>
+                </div>
+              </div>
               <div class="app-badges">
                 <a class="app-store-link" href="https://apps.apple.com/us/app/couples-alarm/id6792771975">
                   <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="120" height="40">
@@ -209,7 +220,7 @@
             </figure>
           </div>
         </section>
-        <script src="assets/homepage-mobile.js?v=20261231-social-placement"></script>
+        <script src="assets/homepage-mobile.js?v=20270101-partners"></script>
       </div>
 
       <div class="home-details">
@@ -273,7 +284,7 @@
             </details>
             <details>
               <summary>What happens after the free month?</summary>
-              <p>Your free month starts when you finish setup. To keep full access after that, pay once ($9.99 in the U.S.). There’s no subscription. Alarms you’ve already scheduled stay active even if you don’t buy the app.</p>
+              <p>Your free month starts when you finish setup. To keep creating and editing alarms, pay once for lifetime Full Access ($9.99 in the U.S.). There’s no subscription. Alarms you’ve already scheduled stay active even if you don’t buy the app.</p>
             </details>
           </div>
         </section>
@@ -322,6 +333,6 @@
     </div>
   </dialog>
   <script type="module" src="assets/homepage-video.js?v=20261222-result"></script>
-  <script type="module" src="assets/homepage-sound-test.js?v=20261222-details"></script>
+  <script type="module" src="assets/homepage-sound-test.js?v=20270101-partners"></script>
 </body>
 </html>

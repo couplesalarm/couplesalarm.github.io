@@ -71,7 +71,7 @@ test("permits responsive reflow and keeps controls in the video player", () => {
 });
 
 test("keeps the free test, both stores and the offer together before media and reviews", () => {
-  assert.match(html, /class="hero-actions">\s*<a class="tone-test-primary" href="compatibility\/">[\s\S]*?Try the free 2-minute tone test\s*<\/a>\s*<div class="app-badges">/);
+  assert.match(html, /class="hero-actions">\s*<div class="test-options">\s*<a class="tone-test-primary" href="compatibility\/">[\s\S]*?Try together · Free 2-min test\s*<\/a>[\s\S]*?Send to my partner for tonight[\s\S]*?<div class="app-badges">/);
   assert.match(html, /class="google-play-link"[\s\S]*?class="hero-price">First month free after setup\.[\s\S]*?\$9\.99 once[\s\S]*?No subscription\.[\s\S]*?class="hero-media"[\s\S]*?class="review-quote"/);
 });
 

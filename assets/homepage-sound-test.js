@@ -1,4 +1,5 @@
-import { mountSoundTest } from "../compatibility/compatibility.js?v=20261203-measurement";
+import { setupShare } from "./share.js?v=20270101-partners";
+import { mountSoundTest } from "../compatibility/compatibility.js?v=20270101-partners";
 import { dismissOnBackdrop } from "./dialog-backdrop.js?v=20261125";
 
 const triggers = document.querySelectorAll(".tone-test-primary, .fit-test");
@@ -13,8 +14,8 @@ let test;
 let load;
 
 const STYLESHEETS = [
-  "compatibility/compatibility.css?v=20261125-fresh-test",
-  "assets/homepage-sound-test.css?v=20261125-clearer-glass",
+  "compatibility/compatibility.css?v=20270101-partners",
+  "assets/homepage-sound-test.css?v=20270101-partners",
 ];
 let stylesLoaded;
 
@@ -42,7 +43,7 @@ async function loadTest(trigger) {
   fallback.hidden = true;
   try {
     const url = new URL(trigger.href);
-    url.searchParams.set("v", "20261125-fresh-test");
+    url.searchParams.set("v", "20270101-partners");
     const [response] = await Promise.all([
       fetch(url, { mode: "same-origin" }),
       ensureStyles(),
@@ -54,6 +55,7 @@ async function loadTest(trigger) {
 
     // The standalone route owns the markup. Its page scripts and styles stay there.
     content.replaceChildren(...testBody.children);
+    setupShare(content);
     test = mountSoundTest(dialog, { scrollContainer });
     if (dialog.open && document.activeElement === dialog.querySelector(".sound-test-close")) {
       test.focusStep();

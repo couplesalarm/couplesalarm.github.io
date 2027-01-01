@@ -16,7 +16,8 @@
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
   <title>Couples Alarm Tone Test: Find a Sound Only One of You Hears</title>
   <link rel="stylesheet" href="../assets/dawn-pages.css?v=20261008-1">
-  <link rel="stylesheet" href="compatibility.css?v=20261128-explainer-1">
+  <link rel="stylesheet" href="../assets/partner-invite.css?v=20270101-partners">
+  <link rel="stylesheet" href="compatibility.css?v=20270101-partners">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -145,6 +146,14 @@
             </button>
             <button class="primary-action listening-action" type="button" data-start-tone aria-describedby="listen-instruction speaker-instruction">Start</button>
             <div class="secondary-controls">
+              <div class="partner-invite" data-partner-invite>
+                <button type="button" data-share-button data-invite hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>
+                  Send to my partner for tonight
+                </button>
+                <span data-share-link tabindex="-1" hidden>https://couplesalarm.com/compatibility/</span>
+                <p role="status" data-share-status></p>
+              </div>
               <button class="text-action" type="button" data-pause-tone hidden disabled>Pause sound</button>
               <button class="text-action no-tone-action" type="button" data-not-heard hidden disabled>I didn’t hear it</button>
               <button class="text-action" type="button" data-retry-turn hidden>Listen again</button>
@@ -209,7 +218,7 @@
         </div>
         <p class="result-limit" data-result-limit>This is a starting point. In the app you each take a listening turn on your phone, preview a suggested tone and confirm it with a bedside fit check.</p>
         <div class="result-actions">
-          <a class="primary-action" href="../download/" data-result-next>Get Couples Alarm</a>
+          <a class="primary-action" href="../download/" data-result-next>Try the free bedside check</a>
           <button class="text-action" type="button" data-restart>Start over</button>
         </div>
       </section>
@@ -238,6 +247,7 @@
     </section>
   </div>
 
-  <script type="module" src="compatibility.js?v=20261203-measurement"></script>
+  <script type="module" src="../assets/share.js?v=20270101-partners"></script>
+  <script type="module" src="compatibility.js?v=20270101-partners"></script>
 </body>
 </html>
