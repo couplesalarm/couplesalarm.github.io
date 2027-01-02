@@ -107,3 +107,22 @@ test("explains both iPhone history windows, voluntary sharing and local clearing
   assert.match(support, /Test this alarm sound/);
   assert.match(support, /without answering/);
 });
+
+test("explains optional local holiday reminders and how to keep an alarm", () => {
+  const permissions = privacy.split('<section id="permissions">')[1].split('</section>')[0];
+  assert.match(permissions, /optional free-month and holiday reminders/);
+  assert.match(permissions, /names the holiday without showing partner names, alarm times, or listening results/);
+  assert.match(permissions, /calculated on your phone from its region setting/);
+  assert.match(permissions, /doesn’t use location or calendar access or send holiday information to a server/);
+  for (const page of [permissions, support]) {
+    assert.match(page, /Ask before holidays/);
+    assert.match(page, /around 7 PM/);
+    assert.match(page, /supported U\.S\. or Mexican holiday/);
+  }
+  assert.match(support, /Turn Off for Tomorrow/);
+  assert.match(support, /Turn Off for Today/);
+  assert.match(support, /skips the listed alarms for that day only/);
+  assert.match(support, /Keep On<\/strong> leaves them scheduled/);
+  assert.match(support, /reminder alone never skips an alarm/);
+  assert.match(support, /On Android, keep alarm notifications enabled/);
+});
